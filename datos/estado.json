@@ -1,0 +1,15 @@
+{
+ "app": "Price Map",
+ "formato": 1,
+ "pub": "20261217T190802Z-036f",
+ "publicado": "2026-12-17T19:08:03.001Z",
+ "datos_al": "2026-12-09",
+ "kid_actual": "670afe92",
+ "vence_actual": "2027-03-17",
+ "kid_anterior": null,
+ "vence_anterior": null,
+ "aviso_dias": 10,
+ "max_dias_sin_conexion": 15,
+ "bloqueado": false,
+ "mensaje": "El acceso a Price Map está suspendido. Consultá con el administrador."
+}
