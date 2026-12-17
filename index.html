@@ -525,6 +525,35 @@ a{color:var(--link)}
 .pct{width:116px}
 .pcf b{font-size:13.5px}
 </style>
+<style id="ux13">
+/* v1.3 · tooltip con foto */
+#tip:has(.tipim){max-width:430px;min-height:126px}
+#tip .tipim{float:left;width:110px;height:110px;object-fit:cover;border-radius:4px;margin:0 10px 0 0;background:rgba(255,255,255,.1)}
+#tip .tipt{overflow:hidden}
+/* v1.3 · catálogo empaquetado: grilla con columnas fijas y relleno de huecos */
+.pcbw{--pcw:126px;display:grid;grid-template-columns:repeat(auto-fill,var(--pcw));grid-auto-flow:row dense;gap:10px;align-items:start}
+.pcbk{max-width:none;min-width:0;padding:4px 5px 10px}
+.pcbk .pcb{border-bottom:4px solid var(--bc,var(--bx,#ccc));padding-bottom:3px}
+.pcsg{gap:10px}
+.pcf{width:116px;flex:none}
+.pcf>div:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:block}
+.pcg.open{flex-wrap:wrap}
+.pcf:has(.pcg.open){width:auto;flex:1 1 100%}
+/* v1.3 · zoom: se puede scrollear, ficha bajo la foto, grupo sin publicaciones */
+#pczm .zb{overflow:hidden;grid-template-rows:minmax(0,1fr)}
+#pczm .zi{overflow:auto;align-items:stretch;justify-content:flex-start}
+#pczm .zi img{max-height:52vh}
+#pczm .zn{justify-content:center}
+#pczm .zd{min-height:0;overflow:auto;overscroll-behavior:contain}
+#pczm .zfab{text-decoration:none;font-size:15px;margin-left:4px}
+#pczm .zsin th{padding-top:16px;border-bottom:2px solid var(--ink)}
+#pczm tr.zsr td{padding:3px 6px;font-size:12.5px}
+.zft{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+.zft caption{text-align:left;font-weight:700;font-size:14px;padding:4px 0 6px}
+.zft th{text-align:left;font-weight:600;color:var(--mute);width:42%;padding:4px 8px 4px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.zft td{text-align:left;padding:4px 0;border-bottom:1px solid var(--rule)}
+.pcf>div:first-child .mute{margin-left:5px}
+</style>
 </head>
 <body>
 <header class="band hd"><div class="wrap">
@@ -1096,7 +1125,7 @@ function dist(host,c,rows){
   const near=e=>{const rc=svg.getBoundingClientRect(),x=e.clientX-rc.left,y=e.clientY-rc.top,i=Math.floor((x-geo.ml)/geo.bw);let best=null,bd=geo.p*.9;
     for(let j=i-1;j<=i+1;j++)for(const d of pos[j]||[]){if(dim&&!d.on)continue;const dd=Math.hypot(d.cx-x,d.cy-y);if(dd<bd){bd=dd;best=d}}return best};
   svg.addEventListener('pointermove',e=>{const d=near(e);if(!d){tip.style.display='none';svg.style.cursor='';return}svg.style.cursor='pointer';const r=d.r;
-    showTip(e,`<b>${esc(ST[r.s])}</b><br>${esc(r.o.producto)}<br>${esc(r.b)} · ${esc(r.f)}${r.o.fr&&r.o.fr!==r.f?' (pub. '+esc(r.o.fr)+')':''}${r.q===2?' · 2da':''}<br><b>${money(r.p)}/m²</b><br><i>Clic para fijar y ver el link</i>`)});
+    showTip(e,`${tipImg(r)}<div class="tipt"><b>${esc(ST[r.s])}</b><br>${esc(r.o.producto)}<br>${esc(r.b)} · ${esc(r.f)}${r.o.fr&&r.o.fr!==r.f?' (pub. '+esc(r.o.fr)+')':''}${r.q===2?' · 2da':''}<br><b>${money(r.p)}/m²</b><br><i>Clic para fijar y ver el link</i></div>`)});
   svg.addEventListener('pointerleave',()=>tip.style.display='none');
   svg.addEventListener('click',e=>{const d=near(e);if(!d)return;tip.style.display='none';P.pin=P.pin===d.r.o?null:d.r.o;draw();pinBox()});
   ro.observe(sc);
@@ -1855,7 +1884,7 @@ function renderCat(){const gsAll=PGL().filter(g=>(!PS2.cat||catKey(g)===PS2.cat)
       const nb=new Set(ls.map(brandOf)).size;
       h+=`<div class="pcbox" data-s="${esc(st)}"><h5 class="pcs"><button type="button" data-st="${esc(st)}" title="Ver ${esc(st)} de todas las marcas">${esc(st)}</button><small>${nf.format(new Set(ls.map(g=>brandOf(g)+'|'+g.linea)).size)} familias · ${nf.format(ls.length)} SKU${nb>1?' · '+nb+' marcas':''}</small></h5>`;
       h+='<div class="pcbw">';for(const [b,lb] of [...grpBy(ls,brandOf)].sort((x,y)=>y[1].length-x[1].length||x[0].localeCompare(y[0],'es'))){
-        h+='<div class="pcbk">';if(multi)h+=`<div class="pcb"><button type="button" data-bb="${esc(b)}" title="Ver el catálogo de ${esc(b)}">${esc(b)}</button></div>`;
+        h+=`<div class="pcbk" style="--bc:${brPaint({Porcelanato:'P','Cerámica':'C'}[c]||'S',b).f}">`;if(multi)h+=`<div class="pcb"><button type="button" data-bb="${esc(b)}" title="Ver el catálogo de ${esc(b)}">${esc(b)}</button></div>`;
         h+='<div class="pcsg">';
         for(const [fam,lf] of [...grpBy(lb,g=>g.linea||'—')].sort((x,y)=>x[0].localeCompare(y[0],'es',{numeric:true}))){
           const key=[b,c,st,fam].join('|'),fi=PCV.fams.length;
@@ -1864,7 +1893,7 @@ function renderCat(){const gsAll=PGL().filter(g=>(!PS2.cat||catKey(g)===PS2.cat)
           h+=famHTML(fi)}
         h+='</div></div>'}
       h+='</div></div>'}}
-  box.innerHTML=h;catWire(box)}
+  box.innerHTML=h;catWire(box);catPack()}
 function tileHTML(fi,ci){const F=PCV.fams[fi],T=ci<0?F.cov:F.cols[ci],o=T.imgs[T.i],cov=ci<0;
   const frs=[...new Set(T.lk.map(g=>g.fr))].sort(byDims),def=CFG.img&&CFG.img[T.k];
   return `<figure class="pct${cov?' cov':''}${cov&&PCV.open.has(F.key)?' on':''}" data-f="${fi}" data-c="${ci}"><div class="pci"${cov?` title="${PCV.open.has(F.key)?'Clic para cerrar los colores':'Clic para ver los colores'}"`:''}>${o?`<img loading="lazy" referrerpolicy="no-referrer" alt="${esc(F.fam+(cov?'':' '+T.col))}" src="${esc(o.u)}">`:''}<span class="ph"${o?' hidden':''}>sin foto</span>
@@ -1873,7 +1902,7 @@ function tileHTML(fi,ci){const F=PCV.fams[fi],T=ci<0?F.cov:F.cols[ci],o=T.imgs[T
     <div class="pcn"><button type="button" class="pzm" data-zm title="Ampliar y ver las tiendas" aria-label="Ampliar">🔍</button><span>${T.imgs.length>1?`<button type="button" data-nav="-1" aria-label="Foto anterior">◂</button>`:''}${o?`<span data-src>${T.imgs.length>1?(T.i+1)+'/'+T.imgs.length+' · ':''}${o.fab?'fabricante':'tienda'}</span>`:''}${T.imgs.length>1?`<button type="button" data-nav="1" aria-label="Foto siguiente">▸</button>`:''}</span></div></figure>`}
 function famHTML(fi){const F=PCV.fams[fi],op=PCV.open.has(F.key);
   return `<section class="pcf" data-fk="${fi}"><div><b>${esc(F.fam)}</b><span class="mute">${nf.format(F.lf.length)} SKU</span></div><div class="pcg${op?' open':''}">${tileHTML(fi,-1)}${op?F.cols.map((_,ci)=>tileHTML(fi,ci)).join(''):''}</div></section>`}
-function famRedraw(fi){const el=$('pcv').querySelector(`section[data-fk="${fi}"]`);if(!el)return;el.outerHTML=famHTML(fi);imgErr($('pcv').querySelector(`section[data-fk="${fi}"]`))}
+function famRedraw(fi){const el=$('pcv').querySelector(`section[data-fk="${fi}"]`);if(!el)return;el.outerHTML=famHTML(fi);imgErr($('pcv').querySelector(`section[data-fk="${fi}"]`));catPack()}
 function imgErr(root){for(const im of root.querySelectorAll('.pct img'))im.onerror=()=>{im.hidden=true;const p=im.nextElementSibling;p.hidden=false;p.textContent='la foto no se ve acá (sí en el HTML descargado)'}}
 function catWire(box){imgErr(box);
   box.onclick=e=>{const t=e.target;
@@ -1903,13 +1932,16 @@ let OBG=null;const obByGid=()=>{if(OBG)return OBG;OBG=new Map();for(const o of O
 function catZoom(fi,ci){const F=PCV.fams[fi],T=ci<0?F.cov:F.cols[ci];catTip();
   let z=$('pczm');if(!z){z=document.createElement('div');z.id='pczm';z.setAttribute('role','dialog');z.setAttribute('aria-modal','true');document.body.append(z)}
   const draw=()=>{const o=T.imgs[T.i],def=CFG.img&&CFG.img[T.k];
-    const rows=[];for(const g of [...T.lk].sort((x,y)=>colorOf(x).localeCompare(colorOf(y),'es')||byDims(x.fr,y.fr))){const os=(obByGid().get(g.i)||[]).slice().sort((a,b)=>(a.pm2??1e18)-(b.pm2??1e18));
-      rows.push(`<tr><th colspan="3">${esc(colorOf(g))} · ${esc(g.fr)}${g.term&&g.term!=='No publica'?' · '+esc(g.term):''} <span class="mute">${esc(g.id)}</span>${g.url?` · <a href="${esc(g.url)}" target="_blank" rel="noopener">Web del fabricante ↗</a>`:''}</th></tr>`);
-      if(!os.length)rows.push('<tr><td colspan="3" class="mute">Sin publicaciones relevadas</td></tr>');
+    const rows=[],sin=[],fab=g=>g.url?` <a class="zfab" href="${esc(g.url)}" target="_blank" rel="noopener" title="Web del fabricante" aria-label="Web del fabricante">🏭</a>`:'';
+    const lab=g=>`${esc(colorOf(g))} · ${esc(g.fr)}${g.term&&g.term!=='No publica'?' · '+esc(g.term):''} <span class="mute">${esc(g.id)}</span>${fab(g)}`;
+    for(const g of [...T.lk].sort((x,y)=>colorOf(x).localeCompare(colorOf(y),'es')||byDims(x.fr,y.fr))){const os=(obByGid().get(g.i)||[]).slice().sort((a,b)=>(a.pm2??1e18)-(b.pm2??1e18));
+      if(!os.length){sin.push(g);continue}
+      rows.push(`<tr><th colspan="3">${lab(g)}</th></tr>`);
       for(const p of os)rows.push(`<tr><td>${esc(p.tienda)}${p.cal&&p.cal!=='1ra'?' <span class="mute">('+esc(p.cal)+')</span>':''}</td><td class="n">${p.pm2!=null?money(p.pm2)+'/m²':'<span class="mute">sin precio</span>'}</td><td><a href="${esc(p.url)}" target="_blank" rel="noopener">Abrir ↗</a></td></tr>`)}
+    if(sin.length){rows.push(`<tr class="zsin"><th colspan="3">Sin publicaciones relevadas <span class="mute">· ${nf.format(sin.length)} SKU</span></th></tr>`);for(const g of sin)rows.push(`<tr class="zsr"><td colspan="3">${lab(g)}</td></tr>`)}
     z.innerHTML=`<button class="zx" type="button" data-zx aria-label="Cerrar">×</button><div class="zb"><div class="zi">${o?`<img referrerpolicy="no-referrer" alt="" src="${esc(o.u)}">`:'<div class="ph">sin foto</div>'}
       <div class="zn">${T.imgs.length>1?'<button type="button" data-zn="-1">◂</button>':''}<span>${o?`${T.imgs.length>1?(T.i+1)+'/'+T.imgs.length+' · ':''}Foto de ${o.fab?'la web del fabricante':`tienda: <a href="${esc(o.u)}" target="_blank" rel="noopener">${esc(o.src)} ↗</a>`}`:''}</span>${T.imgs.length>1?'<button type="button" data-zn="1">▸</button>':''}
-      ${T.imgs.length>1?`<label style="margin-left:6px"><input type="checkbox" data-zd ${def&&o&&def===o.u?'checked':''}> por defecto</label>`:''}</div></div>
+      ${T.imgs.length>1?`<label style="margin-left:6px"><input type="checkbox" data-zd ${def&&o&&def===o.u?'checked':''}> por defecto</label>`:''}</div>${fichaHTML(T.lk)}</div>
       <div class="zd"><h3>${esc(F.fam)}${ci>=0&&T.col!==F.fam?' · '+esc(T.col):''}</h3><div class="mute">${esc(F.b)} · ${esc(F.cat)} · ${esc(F.st)} · ${nf.format(T.lk.length)} SKU${ci<0?' · '+F.cols.length+' colores':''}</div>
       <table><tbody>${rows.join('')}</tbody></table></div></div>`;
     const im=z.querySelector('.zi img');if(im)im.onerror=()=>{im.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'la foto no se ve acá (sí en el HTML descargado)'}))}};
@@ -3166,6 +3198,30 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-pctg]');if
   PCOL.has(c)?PCOL.delete(c):PCOL.add(c);try{localStorage.setItem('pm-pcol',JSON.stringify([...PCOL]))}catch(x){}panel(c);
   if(!PCOL.has(c))requestAnimationFrame(()=>$(c).scrollIntoView({behavior:'smooth',block:'start'}))});
 {const r0=render;render=function(){r0();if(READY&&!$('v-port').hidden)renderPort()}}
+/* v1.3 · foto en el tooltip de la distribución (la misma que muestra el catálogo) */
+const TIM=new Map();let TIMG=null;
+function tipImg(r){const o=r.o;if(TIMG!==GL){TIM.clear();TIMG=GL}const k=o.gid!=null?o.gid:o;if(TIM.has(k))return TIM.get(k);let u='';
+  try{let g=null,lst=null;if(o.gid!=null){g=GL[o.gid];lst=GL.filter(x=>x.marca===g.marca&&x.linea===g.linea&&colorOf(x)===colorOf(g))}
+    else{g=SPG.find(x=>x._obs&&x._obs.includes(o));lst=g?[g]:null}
+    if(g){const io=imgOpts(lst,'C|'+[brandOf(g),catOf(g),styOf(g),g.linea||'—'].join('|')+'|'+colorOf(g));if(io.imgs.length)u=io.imgs[io.i].u}}catch(e){}
+  const h=u?`<img class="tipim" src="${esc(u)}" referrerpolicy="no-referrer" alt="" onerror="this.remove()">`:'';TIM.set(k,h);return h}
+/* v1.3 · catálogo: cada marca ocupa tantas columnas como fichas tiene y los huecos se rellenan con marcas más chicas */
+function catPack(){const box=$('pcv');if(!box)return;for(const w of box.querySelectorAll('.pcbw')){const W=w.clientWidth;if(!W)continue;
+  const cs=getComputedStyle(w),col=parseFloat(cs.getPropertyValue('--pcw'))||134,gap=parseFloat(cs.columnGap)||12,max=Math.max(1,Math.floor((W+gap)/(col+gap)));
+  for(const k of w.querySelectorAll(':scope>.pcbk')){const n=k.querySelectorAll('.pct').length||1;k.style.gridColumn=`span ${Math.min(n,max)}`}}}
+addEventListener('resize',()=>{clearTimeout(catPack.t);catPack.t=setTimeout(catPack,150)});
+/* v1.3 · ficha del producto en el zoom: lo que publica el fabricante; los títulos sin dato quedan vacíos */
+function fichaHTML(lk){const ok=v=>v!=null&&v!==''&&v!=='No publica'&&v!=='Sin dato'&&v!=='—';
+  const u=f=>[...new Set(lk.map(f).filter(ok))].join(' · ');
+  const byFr=f=>{const m=lk.filter(g=>ok(f(g)));return new Set(m.map(f)).size<=1?u(f):[...new Set(m.map(g=>g.fr+': '+f(g)))].sort((a,b)=>byDims(a.split(':')[0],b.split(':')[0])).join(' · ')};
+  const spc=lk.some(g=>g.cat==='SPC/LVT'),nm=v=>v==null||v===''?'':String(v).replace('.',',');
+  const F=[['Fabricante',u(g=>g.fab)],['Marca',u(brandOf)],['Línea',u(g=>g.linea)],['Tipología',u(g=>g.tipn)],['Tipología publicada',u(g=>g.pub)],['Terminación',u(g=>g.term)]];
+  if(spc){const os=lk.flatMap(g=>obByGid().get(g.i)||[]),uo=f=>[...new Set(os.map(f).filter(ok))].join(' · ');
+    F.push(['Formatos',u(g=>g.fr)],['Tipo',uo(o=>o.tipo_spc)],['Espesor total',uo(o=>o.esp)],['Capa de uso',uo(o=>nm(o.capa)&&nm(o.capa)+' mm')],['Núcleo',uo(o=>nm(o.nucleo)&&nm(o.nucleo)+' mm')],['Manta',uo(o=>o.manto)],['Segmento',uo(o=>o.seg)],['Sistema de instalación',''],['Uso / tránsito','']);}
+  else F.push(['Acabado',u(g=>g.psp==='P'?'Pulido':'Sin pulir')],['Formatos',u(g=>g.fr)],['Formato nominal',u(g=>g.nom)],['Espesor',byFr(g=>g.esp_fab)],['m²/caja',byFr(g=>nm(g.m2_fab)&&nm(g.m2_fab)+' m²')],
+    ['Diseño',u(g=>DISL[g.dis||''])],['Rectificado',''],['Variación de tono',''],['Tránsito (PEI)',''],['Uso (piso / pared)',''],['Absorción de agua','']);
+  F.push(['Fuente',u(g=>g.fab_src)]);
+  return `<table class="zft"><caption>Ficha del producto</caption><tbody>${F.map(([k,v])=>`<tr><th>${k}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table>`}
 }
 </script>
 </body>

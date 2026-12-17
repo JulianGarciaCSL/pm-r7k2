@@ -3,6 +3,17 @@
 Precios $/m² de porcelanatos, cerámicas y LVT (SPC) por tienda, marca y formato.
 Se abre desde GitHub Pages, se instala en el escritorio desde Chrome o Edge y lee los datos publicados y cifrados en `datos/`.
 
+## Novedades v1.3 (app)
+
+- **Foto en el tooltip de la distribución.** Al pasar por un punto se ve la foto de referencia del producto, la misma que muestra el catálogo (incluida la elegida «por defecto»).
+- **Catálogo sin huecos.** Cada marca ocupa tantas columnas como fichas tiene y las marcas chicas rellenan los lugares libres de las filas de arriba.
+- **Color de marca.** La línea debajo del nombre de cada marca es más gruesa y tiene el color asignado a la marca, el mismo de los gráficos.
+- **Zoom del producto:**
+  - la lista se puede scrollear aunque tenga muchos productos;
+  - primero van los SKU con publicaciones y al final un solo grupo «Sin publicaciones relevadas» con el resto, uno por línea;
+  - «Web del fabricante» pasa a ser un ícono de fábrica 🏭 con el mismo link;
+  - debajo de la foto hay una ficha del producto: fabricante, marca, línea, tipología, terminación, acabado, formatos, espesor, m²/caja, diseño y fuente. Rectificado, variación de tono, tránsito (PEI), uso y absorción quedan con el título y vacíos hasta tener el dato. En LVT (SPC): tipo, espesor, capa de uso, núcleo, manta y segmento.
+
 ## Novedades v1.2 (app)
 
 - **Título compacto.** «Precio $/m² Revestimientos», con el logo adelante, más chico y en la misma línea que Relevamiento. El tipo de cambio dice «TC».
