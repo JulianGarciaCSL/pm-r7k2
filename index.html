@@ -472,13 +472,66 @@ a{color:var(--link)}
 @media(max-width:600px){.fg{grid-template-columns:minmax(0,1fr)}.fg>b{padding-top:4px}.seg button{padding:12px 9px;font-size:14px}.tabs a{padding:12px 10px;font-size:15px}.btool .inp[type=search]{flex:1 1 100%}}
 .fbr{display:flex;flex-direction:column;gap:6px}.fsub>summary{cursor:pointer;font-weight:600;font-size:14px;margin:2px 0 6px}.fsub>summary small{font-weight:400;margin-left:6px}
 </style>
+<style id="ux12">
+/* v1.2 · encabezado compacto */
+.hd{padding-top:10px}
+.hrow1{flex-wrap:nowrap;gap:8px 16px}
+.hd h1.pmt{display:flex;align-items:center;gap:10px;font-size:22px;line-height:1.1;letter-spacing:-.01em;white-space:nowrap;margin:0}
+.hd h1.pmt img{width:28px;height:28px;border-radius:6px;flex:none}
+.hright{gap:6px 14px;font-size:14px}
+.fx label{font-weight:700;color:var(--ink)}
+.hd .fx input{width:80px}
+.hrow2{flex-wrap:nowrap;align-items:flex-end;margin-top:6px;gap:8px 14px}
+.hd .tabs{flex-wrap:nowrap}
+.hd .tabs a{font-size:15px;padding:8px 10px;min-height:38px}
+.mapbar{flex-wrap:nowrap;gap:8px;padding-bottom:6px}
+#pq{width:clamp(190px,17vw,250px);min-height:30px;font-size:13px;padding:4px 8px}
+#pqn{position:absolute;left:2px;top:calc(100% + 1px);font-size:11px;line-height:1}
+.mapbar .seg.sm button{min-height:30px;padding:4px 10px;font-size:13px}
+/* v1.2 · filtros en pestañas: uno a la vez */
+#filters.ftab>summary{display:none}
+.ftbar{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:7px 0}
+.ftbar .ftl{font-weight:800;font-size:13px;margin-right:4px}
+.ftbar .ftt{font:600 12.5px/1.15 inherit;font-family:inherit;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 10px;cursor:pointer;white-space:nowrap}
+.ftbar .ftt small{font-weight:400;color:var(--mute);margin-left:5px}
+.ftbar .ftt.mod{border-color:var(--ink)}
+.ftbar .ftt.mod::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--por);margin-right:5px;vertical-align:1px}
+.ftbar .ftt[aria-expanded=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ftbar .ftt[aria-expanded=true] small{color:inherit;opacity:.8}
+.ftbar #reset{margin-left:auto;font-size:12.5px;padding:4px 2px;min-height:0}
+#filters.ftab .fg{display:block;padding:0}
+#filters.ftab .fg>b{display:none!important}
+#filters.ftab .fg>div{display:none}
+#filters.ftab .fg>div.fton{display:block;padding:8px 0 12px;border-top:1px dashed var(--rule)}
+#filters.ftab .fgs{display:none!important}
+#filters.ftab .chip{font-size:12.5px;min-height:28px;padding:5px 9px;border-radius:14px}
+#filters.ftab .seg.sm button{min-height:28px;padding:5px 9px;font-size:12.5px}
+#filters.ftab .mute,#filters.ftab small{font-size:12px}
+#filters.ftab .fsub>summary{font-size:13px;font-weight:700;padding:2px 0 4px;cursor:pointer}
+#filters.ftab .fbr{display:grid;gap:6px}
+#filters.ftab .chk{font-size:13px}
+#fscope{margin:0 0 6px}
+/* v1.2 · desplegable por categoría en Price Map */
+.pctg{border:1px solid var(--acc);background:var(--bg);color:var(--acc);border-radius:6px;width:28px;height:28px;margin-right:10px;cursor:pointer;font:700 14px/1 inherit;font-family:inherit;vertical-align:3px;padding:0}
+.pctg:hover{background:var(--acc);color:var(--bg)}
+.panel.pcol>:not(.ph){display:none!important}
+.panel.pcol{padding-bottom:4px}
+.panel.pcol .ph .hint{opacity:.8}
+/* v1.2 · catálogo: marcas en bloques que comparten fila */
+.pcbw{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
+.pcbk{flex:0 1 auto;max-width:100%;background:light-dark(rgba(255,255,255,.6),rgba(0,0,0,.18));border-radius:6px;padding:4px 10px 10px}
+.pcbk .pcb{margin:2px 0 6px;font-size:14px}
+.pcsg{gap:10px 16px}
+.pct{width:116px}
+.pcf b{font-size:13.5px}
+</style>
 </head>
 <body>
 <header class="band hd"><div class="wrap">
-<div class="hrow1"><h1>Precio $/m² de porcelanatos, cerámicas y SPC / LVT</h1>
-<div class="hright"><label class="relw" id="relw" hidden>Relevamiento <select class="inp" id="relsel" aria-describedby="relnote"></select><span class="relnote" id="relnote"></span></label><div class="fx" role="group" aria-label="Moneda"><label for="tcin">Tipo de cambio <small>$ por US$</small></label><input class="inp" id="tcin" type="text" inputmode="decimal" aria-describedby="tcmsg"><button class="btn" id="tcb" aria-pressed="false" title="Mostrar todos los valores en dólares">Ver en USD</button><small id="tcmsg" role="status"></small></div>
+<div class="hrow1"><h1 class="pmt"><img src="icons/icon-192.png" alt="" width="28" height="28">Precio $/m² Revestimientos</h1>
+<div class="hright"><label class="relw" id="relw" hidden>Relevamiento <select class="inp" id="relsel" aria-describedby="relnote"></select><span class="relnote" id="relnote"></span></label><div class="fx" role="group" aria-label="Moneda"><label for="tcin" title="Tipo de cambio: pesos por dólar">TC</label><input class="inp" id="tcin" type="text" inputmode="decimal" aria-describedby="tcmsg"><button class="btn" id="tcb" aria-pressed="false" title="Mostrar todos los valores en dólares">Ver en USD</button><small id="tcmsg" role="status"></small></div>
 <button class="lnk dlh" id="dlhtml" aria-haspopup="dialog" title="Descargar esta versión de la herramienta como archivo HTML">Descargar HTML</button></div></div>
-<div class="hrow2"><div class="mapbar" id="mapbar"><div class="psrch" id="psrch" role="search"><input class="inp" type="search" id="pq" placeholder="Buscar producto: marca, línea, color, formato…" aria-label="Buscar producto en el Price Map" autocomplete="off" aria-controls="pqs" aria-describedby="pqn"><small id="pqn" role="status"></small><div class="pqs" id="pqs" hidden></div></div><div class="ctl" id="clickbox" style="margin:0"><span>Clic en columna:</span><div class="seg sm" role="group" aria-label="Acción del clic"><button data-k="nav" aria-pressed="true">Abrir / enfocar</button><button data-k="cmp" aria-pressed="false">Comparar</button></div></div>
+<div class="hrow2"><div class="mapbar" id="mapbar"><div class="psrch" id="psrch" role="search"><input class="inp" type="search" id="pq" placeholder="Buscar producto: marca, línea, color, formato…" aria-label="Buscar producto en el Price Map" autocomplete="off" aria-controls="pqs" aria-describedby="pqn"><small id="pqn" role="status"></small><div class="pqs" id="pqs" hidden></div></div><div class="ctl" id="clickbox" style="margin:0"><div class="seg sm" role="group" aria-label="Acción del clic"><button data-k="nav" aria-pressed="true" title="Clic en una columna: abrirla y enfocarla">Zoom</button><button data-k="cmp" aria-pressed="false" title="Clic en una columna: compararla con otra">Comparar</button></div></div>
 <button class="lnk" id="reset">Restablecer filtros</button></div>
 <nav class="tabs" aria-label="Secciones">
 <a href="#price-map" id="t-price-map">Price Map</a><a href="#matriz" id="t-matriz">Matriz</a><a href="#evolucion" id="t-evolucion">Evolución</a><a href="#comparativo" id="t-comparativo">Comparativo</a><a href="#bases" id="t-bases">Bases relevamiento</a><a href="#portafolio" id="t-portafolio">Portafolio</a><a href="#gestion" id="t-gestion">Gestión herramienta</a>
@@ -495,14 +548,14 @@ a{color:var(--link)}
 <b>Espesor</b><div><div class="chips" id="f-es"></div></div>
 <b>Tono</b><div><div class="chips" id="f-to"></div><small class="mute">Primero por el nombre (negro, black, nero, noir, preto, marquina… · muy oscuro: grafito, antracita, carbón, oscuro, dark, wengué…). Si el nombre no lo dice, por la foto de la publicación: muy oscura (luminosidad ≤ 22 de 100 y mayoría de píxeles oscuros) = Negro; ≤ 32 = Muy oscuro. El punto de color junto a cada publicación es el color medido en su foto.</small></div>
 <b>Tiendas</b><div><div class="chips" id="f-st"></div></div>
-<b>Marcas</b><div class="fbr"><details class="fsub" open><summary>Marcas revestimientos <small class="mute">porcelanato y cerámica</small></summary><div class="chips" id="f-br"></div></details><details class="fsub" open><summary>Marcas vinílicos <small class="mute">SPC / LVT</small></summary><div class="chips" id="f-brS"></div></details></div>
+<b>Marcas</b><div class="fbr"><details class="fsub" open><summary>Marcas revestimientos <small class="mute">porcelanato y cerámica</small></summary><div class="chips" id="f-br"></div></details><details class="fsub" open><summary>Marcas vinílicos <small class="mute">LVT (SPC)</small></summary><div class="chips" id="f-brS"></div></details></div>
 <b>Formatos porcelanato</b><div><div class="chips" id="f-fP"></div></div>
 <b id="f-oPl">Otros formatos porcelanato</b><div id="f-oPw"><div class="chips" id="f-oP"></div></div>
 <b>Formatos cerámica</b><div><div class="chips" id="f-fC"></div></div>
 <b id="f-oCl">Otros formatos cerámica</b><div id="f-oCw"><div class="chips" id="f-oC"></div></div>
-<b>Formatos SPC / LVT</b><div><div class="chips" id="f-fS"></div></div>
-<b id="f-oSl">Otros formatos SPC / LVT</b><div id="f-oSw"><div class="chips" id="f-oS"></div></div>
-<b>Segmento SPC / LVT</b><div><div class="chips" id="f-sg"></div><small class="mute">Puntaje de la hoja Criterios de la planilla (sólo SPC; los LVT quedan «Sin segmento»).</small></div>
+<b>Formatos LVT (SPC)</b><div><div class="chips" id="f-fS"></div></div>
+<b id="f-oSl">Otros formatos LVT (SPC)</b><div id="f-oSw"><div class="chips" id="f-oS"></div></div>
+<b>Segmento LVT (SPC)</b><div><div class="chips" id="f-sg"></div><small class="mute">Puntaje de la hoja Criterios de la planilla (sólo SPC; los LVT quedan «Sin segmento»).</small></div>
 <b id="f-mll" hidden>Tiendas de Mercado Libre</b><div id="f-mlw" hidden><label class="chk"><input type="checkbox" id="evml" checked> Incluir Nuciari y Reino en Evolución (histórico de sus tiendas de Mercado Libre)</label></div></div>
 </details>
 <p class="hint" id="cfgnote"></p>
@@ -573,7 +626,7 @@ a{color:var(--link)}
 <div class="btool evbar" id="evbar">
 <div class="seg sm" role="group" aria-label="Serie" id="evm"><button type="button" data-m="h" aria-pressed="true">Histórico semanal</button><button type="button" data-m="r" aria-pressed="false">Relevamientos</button></div>
 <label class="ctl" style="margin:0">Agrupar por <select class="inp" id="evg"><option value="tot">Total</option><option value="marca">Marca</option><option value="grupo">Formato</option><option value="tienda" selected>Tienda</option><option value="sku">SKU del glosario</option><option value="cat">Categoría</option></select></label>
-<div class="seg sm" role="group" aria-label="Categoría" id="evc"><button data-c="" aria-pressed="true">Todas</button><button data-c="Porcelanato" aria-pressed="false">Porcelanato</button><button data-c="Cerámica" aria-pressed="false">Cerámica</button><button data-c="SPC/LVT" aria-pressed="false">SPC / LVT</button></div>
+<div class="seg sm" role="group" aria-label="Categoría" id="evc"><button data-c="" aria-pressed="true">Todas</button><button data-c="Porcelanato" aria-pressed="false">Porcelanato</button><button data-c="Cerámica" aria-pressed="false">Cerámica</button><button data-c="SPC/LVT" aria-pressed="false">LVT (SPC)</button></div>
 <div class="seg sm evr" role="group" aria-label="Calidad" id="evq"><button data-q="1ra" aria-pressed="true">1ra</button><button data-q="2da" aria-pressed="false">2da</button><button data-q="" aria-pressed="false">Ambas</button></div>
 <label class="chk evr"><input type="checkbox" id="evs"> Sólo los datos de los gráficos del Price Map</label>
 <div class="seg sm evh" role="group" aria-label="Medida" id="evy"><button type="button" data-y="idx">Índice</button><button type="button" data-y="lev">$/m²</button></div>
@@ -602,7 +655,7 @@ a{color:var(--link)}
 <div><b>Columnas</b><div class="pdims" id="pdc"></div></div>
 <button class="btn" type="button" id="pswap" title="Intercambiar filas y columnas">⇄ Intercambiar</button>
 <label class="ctl" style="margin:0">Métrica <select class="inp" id="pm"></select></label>
-<div class="seg" role="group" aria-label="Categoría del portafolio" id="pcat"><button data-c="" aria-pressed="false">Todas</button><button data-c="P" aria-pressed="true">Porcelanato</button><button data-c="C" aria-pressed="false">Cerámica</button><button data-c="S" aria-pressed="false">SPC / LVT</button></div>
+<div class="seg" role="group" aria-label="Categoría del portafolio" id="pcat"><button data-c="" aria-pressed="false">Todas</button><button data-c="P" aria-pressed="true">Porcelanato</button><button data-c="C" aria-pressed="false">Cerámica</button><button data-c="S" aria-pressed="false">LVT (SPC)</button></div>
 <label class="chk"><input type="checkbox" id="pheat"> Sombrear valores</label>
 </div>
 <div class="pfx" id="pfx"></div>
@@ -613,7 +666,7 @@ a{color:var(--link)}
 <div class="plist" id="pdet" hidden></div>
 </div>
 <div id="pv-tree" hidden>
-<div class="pbar"><div class="seg" role="group" aria-label="Categoría" id="ptcat"><button data-c="" aria-pressed="false">Todas</button><button data-c="P" aria-pressed="true">Porcelanato</button><button data-c="C" aria-pressed="false">Cerámica</button><button data-c="S" aria-pressed="false">SPC / LVT</button></div>
+<div class="pbar"><div class="seg" role="group" aria-label="Categoría" id="ptcat"><button data-c="" aria-pressed="false">Todas</button><button data-c="P" aria-pressed="true">Porcelanato</button><button data-c="C" aria-pressed="false">Cerámica</button><button data-c="S" aria-pressed="false">LVT (SPC)</button></div>
 <input class="inp" type="search" id="ptq" placeholder="Buscar marca, familia, color, publicación o link" aria-label="Buscar en el árbol" style="min-width:320px">
 <button class="lnk" type="button" data-pcol>Colapsar todo</button></div>
 <div class="tlvb" id="ptlv"></div>
@@ -628,7 +681,7 @@ a{color:var(--link)}
 <div class="gsec">
 <h2>Maestro de formatos agrupados</h2>
 <p class="hint">Cada formato publicado por el fabricante pertenece a un grupo, que es lo que se ve en el eje de los gráficos y en los filtros. Cambiá el grupo de un formato o creá uno nuevo; el cambio rehace gráficos, filtros y tablas. En la columna <b>En «Otros formatos»</b> elegís qué grupos se juntan en «Otros formatos» en la distribución de publicaciones (por defecto, todos menos los 8 grupos con más precios y los que tienen color propio); la marca vale para todo el grupo.</p>
-<div class="bar"><div class="seg" role="group" aria-label="Categoría" id="gcat"><button data-c="P" aria-pressed="true">Porcelanato</button><button data-c="C" aria-pressed="false">Cerámica</button><button data-c="S" aria-pressed="false">SPC / LVT</button></div></div>
+<div class="bar"><div class="seg" role="group" aria-label="Categoría" id="gcat"><button data-c="P" aria-pressed="true">Porcelanato</button><button data-c="C" aria-pressed="false">Cerámica</button><button data-c="S" aria-pressed="false">LVT (SPC)</button></div></div>
 <div class="gsum" id="gsum" style="max-height:132px;overflow:auto"></div>
 <div class="scroll" id="gmtw"><table class="mt" id="gmt"></table></div>
 </div>
@@ -641,7 +694,7 @@ a{color:var(--link)}
 <div class="gsec">
 <h2>Colores</h2>
 <p class="hint">Se aplican en todos los gráficos. “Rayado” dibuja la columna con trama y el punto hueco en la distribución. El color elegido se usa igual en modo claro y oscuro; “Original” vuelve a la paleta validada.</p>
-<div class="bar"><span class="hint">Formatos de:</span> <div class="seg" role="group" aria-label="Categoría de los formatos" id="gccat"><button data-c="P" aria-pressed="true">Porcelanato</button><button data-c="C" aria-pressed="false">Cerámica</button><button data-c="S" aria-pressed="false">SPC / LVT</button></div></div>
+<div class="bar"><span class="hint">Formatos de:</span> <div class="seg" role="group" aria-label="Categoría de los formatos" id="gccat"><button data-c="P" aria-pressed="true">Porcelanato</button><button data-c="C" aria-pressed="false">Cerámica</button><button data-c="S" aria-pressed="false">LVT (SPC)</button></div></div>
 <div class="ggrid" id="gcol"></div>
 </div>
 <div class="gsec" id="grend">
@@ -652,7 +705,7 @@ a{color:var(--link)}
 <div class="scroll"><table class="mt" id="rmt"></table></div>
 <p class="hint" id="rmsg" role="status"></p>
 </div>
-<div class="gsec" id="gseg"><h2>Segmentos SPC / LVT · qué diferencia a un Good, un Better y un Best</h2>
+<div class="gsec" id="gseg"><h2>Segmentos LVT (SPC) · qué diferencia a un Good, un Better y un Best</h2>
 <p class="hint">El segmento sale de un puntaje que suma cuatro características publicadas por las tiendas: capa de desgaste, núcleo rígido, manto y formato. Los valores son los de la hoja «Criterios» de la planilla «Pisos SPC» (se cambian ahí). Sólo se puntúan los SPC; los LVT click y LVT pegado quedan «Sin segmento». Brillo, textura, biselado, densidad del manto y sticker no se publican en las tiendas, por eso no suman.</p>
 <div id="gsegc"></div></div>
 <div class="gsec"><button class="btn" id="greset">Restablecer colores y maestro</button> <span class="hint" id="gmsg" role="status"></span></div>
@@ -683,7 +736,7 @@ const pct1=v=>(v*100).toLocaleString('es-AR',{maximumFractionDigits:1,minimumFra
 const sgn=v=>v>0?'+':v<0?'−':'±';
 const area=f=>{const m=String(f).match(/([\d,.]+)\s*x\s*([\d,.]+)/);return m?parseFloat(m[1].replace(',','.'))*parseFloat(m[2].replace(',','.')):1e9};
 const byArea=(a,b)=>area(a)-area(b)||String(a).localeCompare(String(b),'es');
-const CATS={P:'Porcelanatos',C:'Cerámicas',S:'SPC / LVT'};const CK=['P','C','S'];const CATL={P:'porcelanato',C:'cerámica',S:'SPC / LVT'};const CABR={P:'porc.',C:'cer.',S:'SPC'};
+const CATS={P:'Porcelanatos',C:'Cerámicas',S:'LVT (SPC)'};const CK=['P','C','S'];const CATL={P:'porcelanato',C:'cerámica',S:'LVT (SPC)'};const CABR={P:'porc.',C:'cer.',S:'SPC'};
 const SEGS=['Good','Better','Best','Sin segmento'];const SEGP={Good:{f:'#b9a6e0',h:false},Better:{f:'#8463c6',h:false},Best:{f:'#3f2479',h:false},'Sin segmento':{f:'var(--mute)',h:true}};
 const ckOf=cat=>cat==='Porcelanato'?'P':cat==='Cerámica'?'C':cat==='SPC/LVT'?'S':null;
 const SRC0=document.documentElement.outerHTML;
@@ -740,7 +793,7 @@ function xfrBuild(){const gm=new Map(),byNom=new Map(),pts={P:[],C:[],S:[]};
   XFR=new Map();
   OB.forEach(o=>{const c=ckOf(o.cat);if(o.gid!=null||!c)return;const k=xfrKey(c,o);
     let e=XFR.get(k);if(!e){const fr=k.slice(2);let dg,why;
-      if(c==='S'){dg=o.nom&&o.nom!=='Sin dato'?o.nom:fr;why=dg===fr?'SPC / LVT: medida propia':'SPC / LVT: medida nominal parecida ('+dg+')'}
+      if(c==='S'){dg=o.nom&&o.nom!=='Sin dato'?o.nom:fr;why=dg===fr?'LVT (SPC): medida propia':'LVT (SPC): medida nominal parecida ('+dg+')'}
       else if(gm.has(k)){dg=gm.get(k);why='mismo formato del glosario'}
       else if(byNom.has(c+'|'+o.nom)){dg=[...byNom.get(c+'|'+o.nom)].sort((a,b)=>b[1]-a[1])[0][0];why='mismo formato nominal'}
       else{const d=dims(fr)||dims(o.nom);let best=null,bd=1e9;if(d)for(const [q,gr] of pts[c]){const v=Math.max(Math.abs(d[0]-q[0])/q[0],Math.abs(d[1]-q[1])/q[1]);if(v<bd){bd=v;best=gr}}
@@ -762,7 +815,7 @@ function derive(){GLNK=null;OBG=null;critApply();
     R.push({c,sg:c==='S'?(o.seg||'Sin segmento'):null,f:o.grupo,b,a:c==='S'?(o.tipo_spc||'SPC'):(o.psp==='P'?'P':'S/P'),e:o.esp||'Sin dato',s:ST.indexOf(o.tienda),q:o.cal==='2da'?2:1,k,p:o.pm2,t:o.tono,o,x:1})});
   for(const c of CK)BR[c]=[...BRG[c],...[...nx[c]].filter(b=>!BRG[c].includes(b)).sort((a,b)=>a.localeCompare(b,'es'))];
   for(const b of $('f-gl').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.gl===S.gl));
-  $('f-gln').textContent=S.gl==='all'?`incluye ${nf.format(nX)} publicaciones de marcas o modelos fuera del glosario (se agrupan por su formato nominal; cada publicación cuenta como un producto)`:`${nf.format(nX)} publicaciones fuera del glosario no se muestran`;if(nS)$('f-gln').textContent+=` · SPC / LVT (${nf.format(nS)} publicaciones) se muestra siempre: no tiene glosario de fabricantes`;
+  $('f-gln').textContent=S.gl==='all'?`incluye ${nf.format(nX)} publicaciones de marcas o modelos fuera del glosario (se agrupan por su formato nominal; cada publicación cuenta como un producto)`:`${nf.format(nX)} publicaciones fuera del glosario no se muestran`;if(nS)$('f-gln').textContent+=` · LVT (SPC) (${nf.format(nS)} publicaciones) se muestra siempre: no tiene glosario de fabricantes`;
   SQ.idx=null;if(SQ.q||SQ.k!=null)sqRun();
   ESP=[...new Set(R.map(r=>r.e))].sort((a,b)=>(a==='Sin dato')-(b==='Sin dato')||(parseFloat(a.replace(',','.'))||99)-(parseFloat(b.replace(',','.'))||99)||a.localeCompare(b,'es'));
   for(const c of CK){
@@ -778,7 +831,7 @@ function derive(){GLNK=null;OBG=null;critApply();
 }
 
 let ESP=[];
-/* ---------- SPC / LVT en el Portafolio: modelos agrupados (marca + modelo + espesor + formato), varias tiendas ---------- */
+/* ---------- LVT (SPC) en el Portafolio: modelos agrupados (marca + modelo + espesor + formato), varias tiendas ---------- */
 const SPSTOP=new Set('piso pisos vinilico vinilicos vinil vinilo spc lvt click clic flotante flotantes pvc alto transito simil caja cajas x m2 mt2 mm cm con c sin manta manto incluido incluida de del para por en el la los las y sistema encastrable encastre listones liston tabla tablas rigido waterproof waterpoof wpc premium oferta outlet 1ra 1o hidrofugo luxury vinyl capa wl ixpe eva un unidad resistente al agua uso intenso facil linea calidad pegar pegado dryback dry back rinde piezas pack'.split(' '));
 const spHash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36)};
 const spTitle=s=>s.replace(/\b\w/g,c=>c.toUpperCase());
@@ -1101,6 +1154,7 @@ function skuTable(rows){
 function tableOf(groups){return `<details class="t"><summary>Ver como tabla</summary><div class="scroll"><table class="ptab"><thead><tr><th>Grupo</th><th>Serie</th><th>${UL('$/m²')}</th><th>Detalle</th></tr></thead><tbody>${groups.flatMap(g=>g.bars.map(b=>`<tr><td>${esc(g.label)}</td><td>${esc(b.title?b.title.split(' · ').pop():'')}</td><td>${pnum(b.v)}</td><td>${esc(b.meta)}</td></tr>`)).join('')}</tbody></table></div></details>`}
 
 /* ---------- panel por categoría ---------- */
+const PCOL=(()=>{try{const v=JSON.parse(localStorage.getItem('pm-pcol')||'null');if(Array.isArray(v))return new Set(v)}catch(e){}return new Set(['C','S'])})();
 function panel(c){
   const el=$(c),P=S[c];let rows=rowsP(c);if(S.mode!=='three'||c!=='S')P.sg=null;if(S.mode!=='three')P.f3=null;
   if(P.f3&&!rows.some(r=>r.b===P.f3.b&&r.s===P.f3.s))P.f3=null;if(P.sg&&!rows.some(r=>r.sg===P.sg))P.sg=null;
@@ -1117,10 +1171,12 @@ function panel(c){
   if(rows.length){const parts=[];if(cF!=null)parts.push(`formato ${pct(cF)}`);if(cB!=null)parts.push(`marca ${pct(cB)}`);if(sc.m!=null)parts.push(`tienda (mismo SKU) ${pct(sc.m)}`);
     find=parts.length?`Variación del precio (CV): ${parts.join(' · ')}.`:'Un solo grupo con precio: ampliá los filtros para comparar.'}
   const k=(t,v,s)=>`<div class="kpi"><span>${t}</span><strong>${v}</strong><small>${esc(s)}</small></div>`;
-  let h=`<div class="ph"><h2>${CATS[c]}</h2><span class="hint">${rows.length?meta(all):''} <button class="lnk" data-go="${c}">Ver estos datos en Bases ›</button></span></div><p class="find">${find}</p>`;
+  const pcol=PCOL.has(c)&&!(SQ.k!=null&&rows.length);
+  let h=`<div class="ph"><h2><button type="button" class="pctg" data-pctg="${c}" aria-expanded="${!pcol}" title="${pcol?'Mostrar':'Ocultar'} los gráficos de ${CATS[c]}"><span aria-hidden="true">${pcol?'▸':'▾'}</span></button>${CATS[c]}</h2><span class="hint">${rows.length?meta(all):''} <button class="lnk" data-go="${c}">Ver estos datos en Bases ›</button></span></div><p class="find">${find}</p>`;
   if(rows.length)h+=`<div class="kpis">${k('PVP promedio',money(all.v)+'/m²','promedio de tiendas')}${fv.length?k('Entre formatos',cF==null?'–':pct(cF),`${lo(fv).key} ${kfmt(lo(fv).v)} → ${hi(fv).key} ${kfmt(hi(fv).v)}`):''}${bv.length?k('Entre marcas',cB==null?'–':pct(cB),`${lo(bv).key} ${kfmt(lo(bv).v)} → ${hi(bv).key} ${kfmt(hi(bv).v)}`):''}${k('Entre tiendas, mismo SKU',sc.m==null?'–':pct(sc.m),`mediana de ${sc.n} SKU en 2+ tiendas`)}</div>`;
   el.innerHTML=h;
   el.querySelector('[data-go]').onclick=()=>{SYNC=true;PICK=null;BT='rel';BQ='';TS.rel.f={};TS.rel.page=0;location.hash='bases'};
+  el.classList.toggle('pcol',pcol);if(pcol)return;
   if(P.f3||P.sg){const fn=document.createElement('p');fn.className='lkn';fn.innerHTML=`<span>Foco en todos los gráficos:</span>${P.sg?` <span>segmento <b>${esc(P.sg)}</b> <button class="lnk" type="button" data-q="sg">quitar</button></span>`:''}${P.f3?` <span>${P.sg?'· ':''}<b>${esc(P.f3.b)}</b> en <b>${esc(ST[P.f3.s])}</b> (gráfico 3) <button class="lnk" type="button" data-q="f3">quitar</button></span>`:''}`;
     fn.onclick=e=>{const q=e.target.closest('[data-q]');if(!q)return;P[q.dataset.q]=null;panel(c)};el.appendChild(fn)}
   if(!rows.length)return;
@@ -1174,7 +1230,7 @@ function panel(c){
       const g=P.swap?nested(rf3,r=>r.s,SI,s=>ST[s],r=>r.b,BR[c],id,bcol,(s,b)=>({b,s})):nested(rf3,r=>r.b,BR[c],id,r=>r.s,SI,s=>ST[s],scol,(b,s)=>({b,s}));
       chart(box(),{h3:P.swap?`3 · Marcas dentro de cada tienda${P.f?' en '+fl:''}`:`3 · Tiendas dentro de cada marca${P.f?' en '+fl:''}`,controls:ctl,groups:g,gavg:true,legend:P.swap?usedLegend(g,BR[c],bcol):usedLegend(g,SI,scol),onClick:on3,clickText:'filtrar los gráficos de arriba por esta marca y tienda',onSel:onSel(3),pick:rf3});
       box().insertAdjacentHTML('beforeend','<p class="hint" style="margin-top:-2px">La línea sobre cada grupo es el promedio de sus columnas (cada '+(P.swap?'marca':'tienda')+' pesa igual), con los filtros y el acabado elegidos.</p>')}
-    el.insertAdjacentHTML('beforeend',S.click==='nav'?'<p class="hint">Clic en un formato o una marca para enfocar los gráficos de abajo. Doble clic en un formato lo abre a su derecha en pulido (P) y sin pulir (S/P, rayado); doble clic en pulido o sin pulir muestra los formatos que incluye (en «Otros formatos», sus grupos); doble clic en el formato de nuevo cierra todo. Clic en una columna del gráfico 3 filtra los gráficos de arriba por esa marca y tienda'+(c==='S'?'; en SPC / LVT, clic en un segmento filtra todos los gráficos':'')+'; para comparar dos columnas elegí «Comparar» arriba.</p>':'<p class="hint">Modo comparar: clic en dos columnas de un mismo gráfico. Para enfocar, volvé a "Abrir / enfocar".</p>');
+    el.insertAdjacentHTML('beforeend',S.click==='nav'?'<p class="hint">Clic en un formato o una marca para enfocar los gráficos de abajo. Doble clic en un formato lo abre a su derecha en pulido (P) y sin pulir (S/P, rayado); doble clic en pulido o sin pulir muestra los formatos que incluye (en «Otros formatos», sus grupos); doble clic en el formato de nuevo cierra todo. Clic en una columna del gráfico 3 filtra los gráficos de arriba por esa marca y tienda'+(c==='S'?'; en LVT (SPC), clic en un segmento filtra todos los gráficos':'')+'; para comparar dos columnas elegí «Comparar» arriba.</p>':'<p class="hint">Modo comparar: clic en dos columnas de un mismo gráfico. Para enfocar, volvé a "Abrir / enfocar".</p>');
   }else{
     const g1=nested(rows,r=>r.f,FMT[c],f=>f,r=>r.b,BR[c],b=>b,bcol,(f,b)=>({f,b}));
     chart(box(),{h3:'Formato × marca ($/m²)',groups:g1,legend:usedLegend(g1,BR[c],bcol),onSel:onSel('g1'),pick:rows});
@@ -1622,7 +1678,7 @@ let rrT=0;$('rreset').onclick=()=>{const m=$('rmsg');if(!rrT){rrT=setTimeout(()=
   clearTimeout(rrT);rrT=0;CFG.rend={};if(RAW)RAW.ro={};recompute();derive();lede();renderFilters();render();renderGestion();persist();m.textContent='Todos los rendimientos vuelven a la moda.'};
 
 /* ---------- Gestión: portafolio del glosario ---------- */
-const PDIM=[['marca','Marca'],['tipn','Tipología (SPC / LVT: segmento)'],['colp','Color predominante (foto)'],['dis','Diseño'],['linea','Línea'],['fr','Formato publicado'],['nom','Formato nominal'],['grupo','Grupo de formato'],['term','Terminación'],['psp','Acabado (P / S/P)'],['cat','Categoría'],['fab','Fabricante']];
+const PDIM=[['marca','Marca'],['tipn','Tipología (SPC: segmento)'],['colp','Color predominante (foto)'],['dis','Diseño'],['linea','Línea'],['fr','Formato publicado'],['nom','Formato nominal'],['grupo','Grupo de formato'],['term','Terminación'],['psp','Acabado (P / S/P)'],['cat','Categoría'],['fab','Fabricante']];
 const PDL=Object.fromEntries(PDIM);
 const PMET=[['sku','SKU'],['base','SKU base'],['lin','Líneas'],['fmt','Formatos'],['c1','SKU con precio 1ra'],['cob1','% de SKU con precio 1ra'],['u1','Publicaciones 1ra'],['p1','PVP prom. 1ra $/m² (por SKU)'],['c2','SKU con precio 2da / com.'],['u2','Publicaciones 2da / com.'],['p2','PVP prom. 2da $/m² (por SKU)']];
 const PML=Object.fromEntries(PMET);
@@ -1640,7 +1696,16 @@ const pfRng=(v,r)=>(r[0]==null&&r[1]==null)||(v!=null&&(r[0]==null||v>=r[0]-1e-9
 function pfOKS(g,skip){if(!pfRng(g.la,PF.la)||!pfRng(g.an,PF.an))return false;for(const k of ['nuc','man','cap'])if(k!==skip&&PF[k].size&&!PF[k].has(pfV[k](g)))return false;return true}
 const pfActS=()=>PF.la.some(v=>v!=null)||PF.an.some(v=>v!=null)||PF.nuc.size||PF.man.size||PF.cap.size;
 function colOK(g,set){set=set||PF.col;if(!set.size)return true;const p=phOf(g);if(!p)return false;let t=0;for(const k of set)t+=p[k];return t>=PF.thr}
-function pfOK(g){if(g.cat==='SPC/LVT')return pfOKS(g);if(PF.dis.size&&!PF.dis.has(g.dis||''))return false;return colOK(g)}
+let TOPS=null,TOPK='';
+const topAct=()=>!!(S.stOff.size||S.esOff.size||S.brOff.size||S.acOff.size||S.toOff.size||S.fmOff.size||S.sgOff.size||SQ.hit);
+function topOK(g){if(!topAct())return true;
+  const sig=[S.stOff,S.esOff,S.brOff,S.acOff,S.toOff,S.fmOff,S.sgOff].map(x=>[...x].join('|')).join('§')+'§'+(SQ.hit?SQ.hit.size+':'+SQ.q+':'+SQ.k:'')+'§'+R.length;
+  if(sig!==TOPK){TOPK=sig;TOPS=new Set();for(const r of R){if(SQ.hit&&!SQ.hit.has(r))continue;if(S.stOff.has(ST[r.s])||S.esOff.has(r.e))continue;
+      if(r.c==='S'&&(S.sgOff.has(r.sg)||S.brOff.has(r.b)||S.acOff.has(r.a)||S.toOff.has(r.t)||S.fmOff.has('S|'+r.f)))continue;TOPS.add(r.o)}}
+  const c=catKey(g),pubs=obByGid().get(g.i)||[];if(c==='S')return pubs.some(o=>TOPS.has(o));
+  if(S.brOff.has(brandOf(g))||S.acOff.has(g.psp==='P'?'P':'S/P')||S.toOff.has(g.tono)||S.fmOff.has(c+'|'+g.grupo))return false;
+  return S.stOff.size||S.esOff.size||SQ.hit?pubs.some(o=>TOPS.has(o)):true}
+function pfOK(g){if(!topOK(g))return false;if(g.cat==='SPC/LVT')return pfOKS(g);if(PF.dis.size&&!PF.dis.has(g.dis||''))return false;return colOK(g)}
 function pfUIS(el,base){const nOk=base.filter(g=>pfOKS(g)).length,ss=a=>[...a].sort((x,y)=>x==='Sin dato'?1:y==='Sin dato'?-1:(parseFloat(x.replace(',','.'))-parseFloat(y.replace(',','.')))||x.localeCompare(y,'es'));
   const rin=(k,i,ph)=>`<input type="number" class="inp pfn" min="0" step="0.5" data-pfr="${k}|${i}" value="${PF[k][i]==null?'':PF[k][i]}" placeholder="${ph}" aria-label="${k==='la'?'Largo':'Ancho'} ${i?'hasta':'desde'} (cm)">`;
   const dd=(k,l)=>{const cnt=new Map();for(const g of base)if(pfOKS(g,k)){const v=pfV[k](g);cnt.set(v,(cnt.get(v)||0)+1)}const vs=ss(new Set([...cnt.keys(),...PF[k]]));
@@ -1662,7 +1727,7 @@ function pfUI(){const el=$('pfx');if(!el)return;const base=PGL().filter(g=>!PS2.
     <b style="margin-left:14px">Diseño</b>${Object.entries(DISL).map(([k,l])=>`<button type="button" class="pfc" data-pfd="${k}" aria-pressed="${PF.dis.has(k)}">${esc(l)}<small>${nf.format(dc(k))}</small></button>`).join('')}
     ${act?`<button type="button" class="lnk" data-pfx>Quitar filtros</button><span class="hint">${nf.format(nOk)} de ${nf.format(base.length)} SKU${PF.col.size?` · ${nf.format(base.filter(g=>!phOf(g)).length)} sin foto medida quedan afuera`:''}</span>`:'<span class="hint">El color sale de los píxeles de la foto del glosario (sin el fondo blanco). Tildá varios para sumarlos, por ejemplo Arena + Crema.</span>'}</div>`}
 $('pfx').addEventListener('change',pfChange);
-const pval=(g,k)=>k==='colp'?colPred(g):k==='dis'?DISL[g.dis||'']:k==='marca'?brandOf(g):k==='psp'?(g.psp==='P'?'Pulido':'Sin pulir'):k==='cat'?({P:'Porcelanato',C:'Cerámica',S:'SPC / LVT'}[catKey(g)]):String(g[k]==null||g[k]===''?'—':g[k]);
+const pval=(g,k)=>k==='colp'?colPred(g):k==='dis'?DISL[g.dis||'']:k==='marca'?brandOf(g):k==='psp'?(g.psp==='P'?'Pulido':'Sin pulir'):k==='cat'?({P:'Porcelanato',C:'Cerámica',S:'LVT (SPC)'}[catKey(g)]):String(g[k]==null||g[k]===''?'—':g[k]);
 function pmet(list,m){if(!list||!list.length)return null;
   switch(m){case 'sku':return list.length;case 'base':return list.filter(g=>+g.sku_base).length;case 'lin':return new Set(list.map(g=>g.marca+'|'+g.linea)).size;
     case 'fmt':return new Set(list.map(g=>g.fr)).size;case 'c1':return list.filter(g=>g.tiendas).length;case 'c2':return list.filter(g=>g.t2).length;
@@ -1755,7 +1820,7 @@ const PCV={b:null,t:null,hb:new Set(),ht:new Set(),open:new Set(),fams:[]};
 const hostOf=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
 const isFabImg=g=>{const h=hostOf(g.img||''),f=String(g.fab_src||'').replace(/^www\./,'');return !!(h&&f&&(h===f||h.endsWith('.'+f)))};
 const colorOf=g=>{const c=String(g.color||'').trim();return c&&c!=='(único)'&&c!=='No publica'?c:(g.nombre||g.linea||'—')};
-const catOf=g=>g.cat==='Porcelanato'?'Porcelanato':g.cat==='SPC/LVT'?'SPC / LVT':'Cerámica';
+const catOf=g=>g.cat==='Porcelanato'?'Porcelanato':g.cat==='SPC/LVT'?'LVT (SPC)':'Cerámica';
 const styOf=g=>g.tipn||'Otros';
 const grpBy=(arr,f)=>{const m=new Map();for(const x of arr){const k=f(x);if(!m.has(k))m.set(k,[]);m.get(k).push(x)}return m};
 function catList(){const gs=PGL().filter(g=>(!PS2.cat||catKey(g)===PS2.cat)&&pfOK(g));
@@ -1769,7 +1834,7 @@ function catList(){const gs=PGL().filter(g=>(!PS2.cat||catKey(g)===PS2.cat)&&pfO
 /* opciones de foto: primero la del fabricante; la elegida con el check va adelante */
 function imgOpts(list,k){const o=[];for(const g of [...list].sort((x,y)=>isFabImg(y)-isFabImg(x)))if(g.img&&!o.some(x=>x.u===g.img))o.push({u:g.img,fab:isFabImg(g),src:isFabImg(g)?'fabricante':(hostOf(g.img)||'tienda')});
   const d=CFG.img&&CFG.img[k];const i=d?o.findIndex(x=>x.u===d):-1;return{imgs:o,i:i<0?0:i}}
-const CATORD=['Porcelanato','Cerámica','SPC / LVT'],STY=['Mármol','Piedra','Cemento','Madera','Otros','Good','Better','Best','Sin segmento'];
+const CATORD=['Porcelanato','Cerámica','LVT (SPC)'],STY=['Mármol','Piedra','Cemento','Madera','Otros','Good','Better','Best','Sin segmento'];
 const ordIdx=(arr,v)=>{const i=arr.indexOf(v);return i<0?99:i};
 function renderCat(){const gsAll=PGL().filter(g=>(!PS2.cat||catKey(g)===PS2.cat)&&pfOK(g)&&phOK(g));
   const bc=[...grpBy(gsAll,brandOf)].sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0],'es'));
@@ -1789,16 +1854,16 @@ function renderCat(){const gsAll=PGL().filter(g=>(!PS2.cat||catKey(g)===PS2.cat)
     for(const [st,ls] of [...grpBy(lc,styOf)].sort((a,b)=>ordIdx(STY,a[0])-ordIdx(STY,b[0])||a[0].localeCompare(b[0],'es'))){
       const nb=new Set(ls.map(brandOf)).size;
       h+=`<div class="pcbox" data-s="${esc(st)}"><h5 class="pcs"><button type="button" data-st="${esc(st)}" title="Ver ${esc(st)} de todas las marcas">${esc(st)}</button><small>${nf.format(new Set(ls.map(g=>brandOf(g)+'|'+g.linea)).size)} familias · ${nf.format(ls.length)} SKU${nb>1?' · '+nb+' marcas':''}</small></h5>`;
-      for(const [b,lb] of [...grpBy(ls,brandOf)].sort((x,y)=>y[1].length-x[1].length||x[0].localeCompare(y[0],'es'))){
-        if(multi)h+=`<div class="pcb"><button type="button" data-bb="${esc(b)}" title="Ver el catálogo de ${esc(b)}">${esc(b)}</button></div>`;
+      h+='<div class="pcbw">';for(const [b,lb] of [...grpBy(ls,brandOf)].sort((x,y)=>y[1].length-x[1].length||x[0].localeCompare(y[0],'es'))){
+        h+='<div class="pcbk">';if(multi)h+=`<div class="pcb"><button type="button" data-bb="${esc(b)}" title="Ver el catálogo de ${esc(b)}">${esc(b)}</button></div>`;
         h+='<div class="pcsg">';
         for(const [fam,lf] of [...grpBy(lb,g=>g.linea||'—')].sort((x,y)=>x[0].localeCompare(y[0],'es',{numeric:true}))){
           const key=[b,c,st,fam].join('|'),fi=PCV.fams.length;
           const cols=[...grpBy(lf,colorOf)].sort((x,y)=>x[0].localeCompare(y[0],'es',{numeric:true})).map(([col,lk])=>({col,lk,...imgOpts(lk,'C|'+key+'|'+col),k:'C|'+key+'|'+col}));
           PCV.fams.push({key,b,cat:c,st,fam,lf,cols,cov:{...imgOpts(lf,'F|'+key),k:'F|'+key,lk:lf}});
           h+=famHTML(fi)}
-        h+='</div>'}
-      h+='</div>'}}
+        h+='</div></div>'}
+      h+='</div></div>'}}
   box.innerHTML=h;catWire(box)}
 function tileHTML(fi,ci){const F=PCV.fams[fi],T=ci<0?F.cov:F.cols[ci],o=T.imgs[T.i],cov=ci<0;
   const frs=[...new Set(T.lk.map(g=>g.fr))].sort(byDims),def=CFG.img&&CFG.img[T.k];
@@ -2342,7 +2407,7 @@ const CPF=[['iva','IVA','%'],['iibb','IIBB','%'],['fi','Flete interno (FCA → D
 const CPD={iva:21,iibb:2.5,fi:0,fl:500,mup:120,inm:6,p:0,c:0};
 const cpOk=(f,v)=>v!=null&&isFinite(v)&&v<=1e6&&(f==='p'||f==='c'||f==='mup'?v>-100:v>=0);
 const CPN={cat:'Categoría',f:'Formato',fr:'Formato',a:'Acabado / tipo',b:'Marca',s:'Tienda',g:'Segmento'},CPPL={cat:'categorías',f:'formatos',fr:'formatos',a:'acabados',b:'marcas',s:'tiendas',g:'segmentos'};
-const CPDIM=['f','a','b','s','g'],CPDL={f:'Formato',a:'Acabado / tipo',b:'Marca',s:'Tienda',g:'Segmento (SPC / LVT)'};
+const CPDIM=['f','a','b','s','g'],CPDL={f:'Formato',a:'Acabado / tipo',b:'Marca',s:'Tienda',g:'Segmento (SPC)'};
 const CP={def:{...CPD},ov:{},agg:'sub',sc:'com',open:new Set(),sel:{},dg:new Set(),hid:[],und:{},vw:'det',ord:['f','a','b','s'],ords:{},hx:[]};
 const cpSig=()=>CP.ord.join('.');
 const cpCleanOv=o=>{const r={};if(o&&typeof o==='object')for(const [k,x] of Object.entries(o)){const y={};for(const f of [...Object.keys(CPD),'ddpA','pvpA'])if(typeof (x||{})[f]==='number')y[f]=x[f];if(Object.keys(y).length)r[k]=y}return r};
@@ -2463,7 +2528,7 @@ function cpHead(){const d=$('cphead');if(d.dataset.ok)return cpHeadSync();d.data
     <button class="btn" id="cpov" type="button" aria-haspopup="dialog"></button><button class="btn" id="cpxl" type="button">Descargar Excel</button><span class="hint" id="cpmsg" role="status"></span></div><div id="cpexb" hidden></div>
    <details class="cpfx"><summary>Cómo se calcula</summary><p>Para cada tienda, dentro de su categoría, formato, acabado y marca, el <b>PVP base</b> es el promedio en $/m² de sus publicaciones (con los filtros de arriba). Con los parámetros de esa tienda:</p>
     <ol><li><b>PVP</b> = PVP base (o el PVP que reemplazaste) × (1 + p)</li><li><b>Precio neto de impuestos</b> = PVP ÷ (1 + IVA + IIBB); <b>impuestos</b> = PVP − neto = neto × (IVA + IIBB)</li><li><b>Neto s/Flete</b> = neto − flete ($/m²)</li>
-    <li><b>DDP</b> = PVP base ÷ (1 + MUP total) × (1 + c), o el DDP que reemplazaste × (1 + c). Un DDP o un PVP reemplazado en un nivel lo toman, con el mismo valor en $, todas las tiendas que cuelgan de ese nivel, y se recalcula su MUP. ↺ vuelve al valor anterior.</li><li><b>FCA</b> = DDP − flete interno ($/m²)</li><li><b>Costo inmovilizado</b> = DDP × % (sólo marcas importadas según el Maestro de marcas en Gestión herramienta; todos los SPC / LVT cuentan como importados; las nacionales y sin definir van con 0 %, salvo un ajuste con ⚙); <b>costo total (DDP + Inm.)</b> = DDP × (1 + %)</li><li><b>Margen neto</b> = Neto s/Flete − costo total</li></ol>
+    <li><b>DDP</b> = PVP base ÷ (1 + MUP total) × (1 + c), o el DDP que reemplazaste × (1 + c). Un DDP o un PVP reemplazado en un nivel lo toman, con el mismo valor en $, todas las tiendas que cuelgan de ese nivel, y se recalcula su MUP. ↺ vuelve al valor anterior.</li><li><b>FCA</b> = DDP − flete interno ($/m²)</li><li><b>Costo inmovilizado</b> = DDP × % (sólo marcas importadas según el Maestro de marcas en Gestión herramienta; todos los LVT (SPC) cuentan como importados; las nacionales y sin definir van con 0 %, salvo un ajuste con ⚙); <b>costo total (DDP + Inm.)</b> = DDP × (1 + %)</li><li><b>Margen neto</b> = Neto s/Flete − costo total</li></ol>
     <p><b>MUP total</b> = PVP − DDP (% sobre el DDP). <b>MUP neto</b> = margen neto (% sobre DDP + Inm.). <b>UB</b> = margen neto ÷ Neto s/Flete. La barra es DDP + costo inmovilizado + margen neto + impuestos + flete = PVP.</p>
     <p><b>Escenarios:</b> p mueve el PVP y c el costo (por ejemplo, una suba del tipo de cambio). El <b>PVP requerido</b> para mantener el UB base (el de p = 0 y c = 0) es (costo total(c) ÷ (1 − UB base) + flete) × (1 + IVA + IIBB).</p>
     <p>Los valores de cada formato, acabado y marca son el promedio de los de abajo, componente por componente; así la barra siempre suma el PVP. Los parámetros se ajustan con ⚙ en cualquier nivel (categoría, formato, acabado, marca o tienda) y valen para todo lo que cuelga de ese nivel, salvo que un nivel de más abajo tenga su propio ajuste. En marcas y tiendas también se puede ajustar para todas las secciones a la vez. Los ajustes quedan guardados en este navegador.</p></details>`;
@@ -2560,7 +2625,7 @@ $('cpwrap').addEventListener('click',e=>{const t=e.target,cat=t.closest('.cpcat'
 let cpRT=0,cpRW=0;try{new ResizeObserver(en=>{if($('v-comp').hidden)return;const w=Math.round(en[0].contentRect.width);if(Math.abs(w-cpRW)<2)return;cpRW=w;clearTimeout(cpRT);
   cpRT=setTimeout(function go(){const a=document.activeElement;if(a&&a.classList.contains('cpe')){cpRT=setTimeout(go,400);return}renderComp()},150)}).observe($('cpwrap'))}catch(e){}
 async function cpExcel(){const m=$('cpmsg');m.textContent='Armando el Excel…';try{const X=await xlsxLib();
-  const hd=['Nivel','Categoría','Formato','Formato real (otros)','Acabado / tipo','Marca','Tienda','Segmento (SPC / LVT)','Publicaciones','Combinaciones','PVP','IVA','IIBB','Flete','Neto s/Flete','DDP + Inm.','Costo inmovilizado','DDP','FCA','Flete interno','Margen neto','MUP total $','PVP base','PVP requerido (UB base)','MUP total %','MUP neto %','UB %','DDP % PVP','UB base %','Δ PVP requerido %','Par. IVA %','Par. IIBB %','Par. flete $/m²','Par. MUP total %','Par. inmov. %','Par. p %','Par. c %','Par. flete interno $/m²','Par. DDP reemplazado $/m²','Par. PVP reemplazado $/m²'];
+  const hd=['Nivel','Categoría','Formato','Formato real (otros)','Acabado / tipo','Marca','Tienda','Segmento (SPC)','Publicaciones','Combinaciones','PVP','IVA','IIBB','Flete','Neto s/Flete','DDP + Inm.','Costo inmovilizado','DDP','FCA','Flete interno','Margen neto','MUP total $','PVP base','PVP requerido (UB base)','MUP total %','MUP neto %','UB %','DDP % PVP','UB base %','Δ PVP requerido %','Par. IVA %','Par. IIBB %','Par. flete $/m²','Par. MUP total %','Par. inmov. %','Par. p %','Par. c %','Par. flete interno $/m²','Par. DDP reemplazado $/m²','Par. PVP reemplazado $/m²'];
   const aoa=[['Comparativo PVP → DDP · valores en $ (pesos) por m² · orden '+cpOrdLab(0)+' · promedio '+(CP.agg==='leaf'?'por combinación':'por subnivel')],[],hd];
   const R2=x=>isFinite(x)?Math.round(x):null,P4=x=>isFinite(x)?Math.round(x*10000)/10000:null;
   const walk=nd=>{const v=nd.v,p=nd.p,par=nd.leaf?nd.par:null,gv=d=>{const i=nd.tps.indexOf(d);return i>0?p[i]:''};aoa.push([CPN[nd.tp]+(nd.tp==='fr'?' real':''),CATS[p[0]],gv('f'),gv('fr'),gv('a'),gv('b'),gv('s'),gv('g'),nd.n,nd.nt,R2(v.pvp),R2(v.iva),R2(v.iibb),R2(v.fl),R2(v.nsf),R2(v.ddpi),R2(v.inm),R2(v.ddp),R2(v.fca),R2(v.fi),R2(v.mg),R2(v.pvp-v.ddp),R2(v.pb),isFinite(v.pr)?R2(v.pr):null,P4((v.pvp-v.ddp)/v.ddp),P4(v.mg/v.ddpi),P4(v.mg/v.nsf),P4(v.ddp/v.pvp),P4(v.mg0/v.nsf0),P4(v.pr/v.pb-1),...(par?[par.iva,par.iibb,par.fl,par.mup,par.inm,par.p,par.c,par.fi,par.ddpA,par.pvpA]:['','','','','','','','','',''])]);for(const k of nd.kl||[])walk(k)};
@@ -2577,7 +2642,7 @@ const VIEWS={'price-map':'v-map','matriz':'v-matriz','evolucion':'v-evo','compar
   try{new ResizeObserver(set).observe(hd)}catch(e){addEventListener('resize',set)}set();
   const fl=document.getElementById('filters'),sf=()=>{const ev=document.getElementById('v-evo');document.documentElement.style.setProperty('--fh',(ev&&ev.contains(fl)?fl.offsetHeight:0)+'px')};try{new ResizeObserver(sf).observe(fl)}catch(e){}addEventListener('resize',sf);document.addEventListener('click',()=>setTimeout(sf,0));
   let st=false;addEventListener('scroll',()=>{const v=scrollY>40;if(v!==st){st=v;hd.classList.toggle('stuck',v);set();requestAnimationFrame(set)}},{passive:true})})();
-function route(){let h=location.hash.slice(1);if(!VIEWS[h])h='price-map';{const fsc=$('fscope'),nm={matriz:'la Matriz',bases:'Bases relevamiento',portafolio:'el Portafolio'}[h];fsc.hidden=!nm;if(nm)fsc.textContent=`En ${nm} estos filtros sólo se muestran: no cambian lo que ves acá. Se aplican en Price Map, Evolución y Comparativo.`}closePop();if(PDP.el)PDP.el.hidden=true;tip.style.display='none';
+function route(){let h=location.hash.slice(1);if(!VIEWS[h])h='price-map';{const fsc=$('fscope'),nm={matriz:'la Matriz',bases:'Bases relevamiento'}[h];fsc.hidden=!nm;if(nm)fsc.textContent=`En ${nm} estos filtros sólo se muestran: no cambian lo que ves acá. Se aplican en Price Map, Evolución, Comparativo y Portafolio.`;if(h==='portafolio'){fsc.hidden=false;fsc.textContent='En el Portafolio se aplican tiendas, marcas, acabado, espesor, tono, formatos, segmento y el buscador (calidad no: la tabla ya separa 1ra y 2da). Con tiendas, espesor o el buscador quedan sólo los SKU con publicaciones que cumplen.'}}closePop();if(PDP.el)PDP.el.hidden=true;tip.style.display='none';
   for(const [k,id] of Object.entries(VIEWS)){$(id).hidden=k!==h;$('t-'+k).setAttribute('aria-current',k===h?'page':'false')}
   let evm='h';try{evm=EV.m}catch(e){}const evf=h==='evolucion'&&evm==='h';$('f-mll').hidden=$('f-mlw').hidden=!evf;const FV={matriz:'v-matriz',bases:'v-bases',portafolio:'v-port'}[h];const mb=h==='price-map'||h==='comparativo'||evf||!!FV;$('mapbar').style.visibility=mb?'visible':'hidden';$('clickbox').style.display=h==='comparativo'||evf||FV||S.mode==='group'?'none':'flex';document.querySelector('header.hd').classList.toggle('nomap',!mb);
   {const fs=$('filters');if(h==='comparativo'){if(fs.parentElement!==$('v-comp'))$('v-comp').insertBefore(fs,$('cphead'))}else if(evf){if(fs.parentElement!==$('v-evo'))$('v-evo').insertBefore(fs,$('v-evo').firstChild)}else if(FV){if(fs.parentElement!==$(FV))$(FV).insertBefore(fs,$(FV).firstChild)}else if(fs.parentElement!==$('v-map'))$('v-map').insertBefore(fs,$('cfgnote'))}
@@ -2804,7 +2869,7 @@ async function renderHEvo(){const info=$('evinfo');let H;
   const useLev=EV.y==='lev'||!!P,get=g=>useLev?g.st.lev:g.st.idx;
   const vals=show.flatMap(g=>get(g).filter((v,k)=>v!=null&&k>=k0));
   svg._hv=null;
-  if(!vals.length){svg.innerHTML=`<text x="${W/2}" y="${Hh/2}" text-anchor="middle" fill="var(--mute)">${EV.c==='SPC/LVT'?'SPC / LVT no tiene histórico semanal: elegí «Relevamientos» para ver R01 → R02':'Sin datos para estos filtros'}</text>`}
+  if(!vals.length){svg.innerHTML=`<text x="${W/2}" y="${Hh/2}" text-anchor="middle" fill="var(--mute)">${EV.c==='SPC/LVT'?'LVT (SPC) no tiene histórico semanal: elegí «Relevamientos» para ver R01 → R02':'Sin datos para estos filtros'}</text>`}
   else{let lo=Math.min(...vals),hi=Math.max(...vals);if(!useLev){lo=Math.min(lo,98);hi=Math.max(hi,102)}const pad=(hi-lo)*0.06||1;lo-=pad;hi+=pad;
     const X=k=>m.l+(W-m.l-m.r)*((k-k0)/Math.max(1,K-1-k0)),Y=v=>m.t+(Hh-m.t-m.b)*(1-(v-lo)/(hi-lo));
     const nice=x=>{const p=10**Math.floor(Math.log10(x)),f=x/p;return (f<1.5?1:f<3.5?2:f<7.5?5:10)*p};const step=nice((hi-lo)/6);
@@ -2963,7 +3028,7 @@ $('evc').onclick=e=>{const b=e.target.closest('button');if(!b)return;EV.c=b.data
 function fgSum(){for(const sm of document.querySelectorAll('#filters .fgs')){const c=sm.parentElement,ch=[...c.querySelectorAll('.chip')],sg=c.querySelector('.seg [aria-pressed="true"]');let t='';
   if(ch.length){const on=ch.filter(b=>b.getAttribute('aria-pressed')==='true');t=on.length===ch.length?`Todas (${ch.length})`:!on.length?'Ninguna':`${on.length} de ${ch.length}: `+on.slice(0,4).map(b=>b.textContent.trim()).join(', ')+(on.length>4?'…':'')}
   else if(sg)t=sg.textContent.trim();else{const cb=c.querySelector('input[type=checkbox]');if(cb)t=cb.checked?'Incluidas':'Excluidas'}sm.textContent=t}}
-function lede(){$('lede').textContent=`${REL?relLab(CURREL)+' — ':''}Fabricantes del Glosario Maestro y pisos SPC / LVT: ${nf.format(R.length)} precios publicados en ${ST.length} tiendas online, llevados a $/m² (los precios por caja, con la tabla de m²/caja por marca y formato de Gestión herramienta), con el link de cada publicación en Bases relevamiento.`}
+function lede(){$('lede').textContent=`${REL?relLab(CURREL)+' — ':''}Fabricantes del Glosario Maestro y pisos LVT (SPC): ${nf.format(R.length)} precios publicados en ${ST.length} tiendas online, llevados a $/m² (los precios por caja, con la tabla de m²/caja por marca y formato de Gestión herramienta), con el link de cada publicación en Bases relevamiento.`}
 async function loadPublished(){const got={o:0,g:0},lp=$('loadP');const up=()=>{if(lp)lp.textContent=`Cargando datos… ${nf.format(Math.round((got.o+got.g)/1024))} KB`};
   const [oa,ga]=await Promise.all([getJSON('data/obs.json',n=>{got.o=n;up()}),getJSON('data/gl.json',n=>{got.g=n;up()})]);return[oa,ga]}
 async function backToPub(){try{localStorage.removeItem('pvp-base')}catch(e){}
@@ -3074,6 +3139,33 @@ $('dlhtml').onclick=e=>{closePop();const btn=e.currentTarget;const pop=document.
   }catch(e){console.warn('configuración publicada',e)}
   gstat();
 })();
+/* v1.2 · filtros en pestañas (uno a la vez), desplegables por categoría y Portafolio filtrado */
+(function(){const d=$('filters'),fg=d&&d.querySelector('.fg');if(!fg)return;
+  d.open=true;d.classList.add('ftab');
+  d.querySelector(':scope>summary').addEventListener('click',e=>e.preventDefault());
+  const bar=document.createElement('div');bar.className='ftbar';bar.setAttribute('role','group');bar.setAttribute('aria-label','Filtros');
+  bar.innerHTML='<span class="ftl">Filtros</span>';d.querySelector(':scope>summary').after(bar);
+  const T=[];let act=null;const SHL={'Cruce con el glosario':'Glosario','Otros formatos porcelanato':'Otros porcelanato','Otros formatos cerámica':'Otros cerámica','Formatos LVT (SPC)':'Formatos LVT','Otros formatos LVT (SPC)':'Otros LVT','Segmento LVT (SPC)':'Segmento LVT','Tiendas de Mercado Libre':'Mercado Libre'};
+  for(const b of [...fg.querySelectorAll(':scope>b')]){const c=b.nextElementSibling;if(!c)continue;c.classList.remove('fgc');
+    const full=(b.querySelector('.fgt')||b).textContent.replace(/^[▶▼]\s*/,'').trim(),lab=SHL[full]||full;
+    const t=document.createElement('button');t.type='button';t.className='ftt';t.setAttribute('aria-expanded','false');
+    if(!c.id)c.id='ftp'+T.length;t.setAttribute('aria-controls',c.id);t.innerHTML=`${esc(lab)}<small></small>`;
+    t.onclick=()=>{act=act===T.find(x=>x.t===t)?null:T.find(x=>x.t===t);sync()};bar.append(t);T.push({b,c,t,lab:full})}
+  bar.append($('reset'));
+  const short=c=>{const ch=[...c.querySelectorAll('.chip')];if(ch.length){const on=ch.filter(x=>x.getAttribute('aria-pressed')==='true');
+      const nm=x=>x.textContent.replace(/\s*\([^)]*\)\s*/g,' ').replace(/\s*\d[\d.]*\s*$/,'').trim();
+      if(on.length===ch.length)return['',false];if(!on.length)return['ninguna',true];
+      return[ch.length<=3||on.length===1?on.map(nm).join(' + '):`${on.length}/${ch.length}`,true]}
+    const sg=c.querySelector('.seg [aria-pressed="true"]'),s0=c.querySelector('.seg button');if(sg)return[sg===s0?'':sg.textContent.trim(),sg!==s0];
+    const cb=c.querySelector('input[type=checkbox]');if(cb)return[cb.checked?'':'no',!cb.checked];return['',false]};
+  function sync(){for(const x of T){const hid=x.b.hidden||x.c.hidden;x.t.hidden=hid;if(hid&&act===x)act=null}
+    for(const x of T){const on=act===x;x.c.classList.toggle('fton',on);x.t.setAttribute('aria-expanded',String(on));
+      const [v,m]=short(x.c);x.t.querySelector('small').textContent=v;x.t.classList.toggle('mod',m);x.t.title=`${x.lab}: ${x.c.querySelector('.fgs')?.textContent||v}`}}
+  const f0=fgSum;fgSum=function(){f0();sync()};sync()})();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pctg]');if(!b)return;const c=b.dataset.pctg;
+  PCOL.has(c)?PCOL.delete(c):PCOL.add(c);try{localStorage.setItem('pm-pcol',JSON.stringify([...PCOL]))}catch(x){}panel(c);
+  if(!PCOL.has(c))requestAnimationFrame(()=>$(c).scrollIntoView({behavior:'smooth',block:'start'}))});
+{const r0=render;render=function(){r0();if(READY&&!$('v-port').hidden)renderPort()}}
 }
 </script>
 </body>

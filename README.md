@@ -1,7 +1,34 @@
 # Price Map · app de escritorio (PWA)
 
-Precios $/m² de porcelanatos, cerámicas y SPC / LVT por tienda, marca y formato.
+Precios $/m² de porcelanatos, cerámicas y LVT (SPC) por tienda, marca y formato.
 Se abre desde GitHub Pages, se instala en el escritorio desde Chrome o Edge y lee los datos publicados y cifrados en `datos/`.
+
+## Novedades v1.2 (app)
+
+- **Título compacto.** «Precio $/m² Revestimientos», con el logo adelante, más chico y en la misma línea que Relevamiento. El tipo de cambio dice «TC».
+- **Filtros en pestañas.** Los títulos (Calidad, Acabado, Tiendas, Marcas, Formatos…) quedan uno al lado del otro. Con un clic se abren las opciones de ese filtro, de a uno, y con otro clic se cierran. Al lado de cada título se ve lo elegido cuando no están todas las opciones, con un punto de color. «Restablecer filtros» pasa a esa línea.
+- **Price Map por categoría.** Cada categoría (Porcelanatos, Cerámicas, LVT (SPC)) tiene un botón ▾/▸ para mostrar u ocultar sus gráficos. Al entrar está abierto sólo Porcelanatos y la app recuerda lo último elegido. Si buscás un producto puntual, su categoría se muestra aunque esté cerrada.
+- **«LVT (SPC)»** reemplaza a «SPC / LVT» en toda la app. Los encabezados de los Excel no cambian, para que el conversor y las descargas sigan funcionando igual.
+- **Zoom | Comparar** (antes «Clic en columna: Abrir / enfocar | Comparar»), más chicos y junto con el buscador, en la línea de las solapas.
+- **Portafolio filtrado.** Los filtros de arriba ahora también filtran la tabla y el catálogo:
+  - marcas, acabado, tono, formatos y segmento se aplican a cada SKU del glosario;
+  - con tiendas, espesor o el buscador quedan sólo los SKU que tienen publicaciones que cumplen;
+  - calidad no se aplica, porque la tabla ya separa 1ra y 2da.
+- **Catálogo compacto.** Dentro de cada tipología, las marcas van en bloques que comparten fila. Las fichas son un poco más chicas, así entran más productos por fila.
+- El conversor no cambia: sigue en v1.1.
+
+## Novedades v1.1 (conversor)
+
+- **Olas a borrar.** Un campo nuevo en «3 · Datos a publicar». Por ejemplo, con `R03, R04`:
+  - la última ola que queda pasa a ser la vigente;
+  - se sacan esas olas de las anteriores, del histórico por link y de la serie semanal;
+  - se republica todo cifrado.
+- **Freno a olas repetidas.** La publicación se frena en dos casos:
+  - la fecha más reciente del Excel no es posterior a la última ola publicada, como pasa con una descarga de la app;
+  - el 98 % o más de los precios son idénticos a una ola ya publicada.
+  Para casos excepcionales está la casilla «Publicar aunque el Excel parezca una ola ya publicada». La publicación automática nunca la tilda.
+- **Limpieza automática de archivos sobrantes.** Los archivos de olas que no figuran en la lista de relevamientos se descartan al publicar.
+- La app no cambió en esa versión: siguió en v1.0.
 
 ## Novedades v1.0
 
