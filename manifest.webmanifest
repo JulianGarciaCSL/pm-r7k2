@@ -1,0 +1,19 @@
+{
+  "name": "Price Map",
+  "short_name": "Price Map",
+  "description": "Precios $/m² de porcelanatos, cerámicas y SPC / LVT por tienda y marca.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay"],
+  "orientation": "landscape",
+  "background_color": "#f4f2ee",
+  "theme_color": "#0d7680",
+  "lang": "es-AR",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
