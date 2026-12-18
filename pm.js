@@ -6,7 +6,7 @@
    La app original pide data/*.json: este archivo atiende esos pedidos con los datos descifrados. */
 (() => {
   'use strict';
-  const PMV = 'v1.3';
+  const PMV = 'v1.4';
   const APP = 'Price Map';
   const PREFIJO = 'PMAP';
   const DATOS = 'datos/';

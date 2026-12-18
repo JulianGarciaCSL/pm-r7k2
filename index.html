@@ -735,7 +735,7 @@ a{color:var(--link)}
 <p class="hint" id="rmsg" role="status"></p>
 </div>
 <div class="gsec" id="gseg"><h2>Segmentos LVT (SPC) · qué diferencia a un Good, un Better y un Best</h2>
-<p class="hint">El segmento sale de un puntaje que suma cuatro características publicadas por las tiendas: capa de desgaste, núcleo rígido, manto y formato. Los valores son los de la hoja «Criterios» de la planilla «Pisos SPC» (se cambian ahí). Sólo se puntúan los SPC; los LVT click y LVT pegado quedan «Sin segmento». Brillo, textura, biselado, densidad del manto y sticker no se publican en las tiendas, por eso no suman.</p>
+<p class="hint">Criterios de las láminas de la categoría: capa de protección UV y brillo, capa de desgaste, impresión, núcleo rígido, manto acústico y formato de la tabla. Cada uno vale 1, 2 o 3 puntos y el segmento sale del promedio de los que la tienda publica.</p>
 <div id="gsegc"></div></div>
 <div class="gsec"><button class="btn" id="greset">Restablecer colores y maestro</button> <span class="hint" id="gmsg" role="status"></span></div>
 </section>
@@ -1562,7 +1562,8 @@ function crScore(capa,nuc,manto,ancho,largo,C){C=C||crit();const pc=capa==null?C
   mm=C.manto.find(x=>x[0]===(manto||'N/D'))||C.manto.find(x=>x[0]==='N/D'),pm=mm[1],pa=ancho>=C.ancho[0]&&largo>=C.ancho[2]?C.ancho[1]:0,pl=largo>=C.largo[0]?C.largo[1]:0,t=pc+pn+pm+pa+pl;
   return{pc,pn,pm,pa,pl,pf:pa+pl,t,seg:t>=C.best?'Best':t>=C.better?'Better':'Good'}}
 /* recalcula puntaje y segmento de cada SPC con los criterios vigentes (antes de armar gráficos, Comparativo y Portafolio) */
-function critApply(){const C=crit();for(const o of OB){if(o.cat!=='SPC/LVT')continue;if(o.tipo_spc!=='SPC'){o.seg='';o.pts=null;continue}
+function critApply(){return seg14Apply()}
+function critApplyV13(){const C=crit();for(const o of OB){if(o.cat!=='SPC/LVT')continue;if(o.tipo_spc!=='SPC'){o.seg='';o.pts=null;continue}
   const d=dims(o.fr),an=d?d[0]*10:0,la=d?d[1]*10:0,sc=crScore(o.capa,o.nucleo,o.manto,an,la,C);o.pc=sc.pc;o.pn=sc.pn;o.pm=sc.pm;o.pf=sc.pf;o.pts=sc.t;o.seg=sc.seg}}
 const num2=v=>v==null?'—':String(Math.round(v*100)/100).replace('.',',');
 const critEd=()=>!!CFG.crit;
@@ -1572,7 +1573,8 @@ function critSet(path,val){const C=crit(),c=JSON.parse(JSON.stringify(CFG.crit||
   else if(k==='ancho'||k==='largo'){c[k]=c[k]||C[k].map(()=>null);c[k][+i]=val}
   else c[k]=val;
   CFG.crit=critClean(c);if(!CFG.crit)delete CFG.crit;persist();applyCfg()}
-function renderSeg(){const el=$('gsegc');if(!el)return;const C=crit(),D=CRIT0;
+function renderSeg(){return seg14Render()}
+function renderSegV13(){const el=$('gsegc');if(!el)return;const C=crit(),D=CRIT0;
   const rs=OB.filter(o=>o.cat==='SPC/LVT'&&o.tipo_spc==='SPC'&&o.usar&&o.pm2&&o.seg),G=['Good','Better','Best'],by=k=>rs.filter(o=>o.seg===k);
   const md=a=>{a=a.filter(v=>v!=null).sort((x,y)=>x-y);if(!a.length)return null;const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
   const pc=(a,f)=>a.length?Math.round(a.filter(f).length/a.length*100)+'%':'—',av=(a,k)=>a.length?nf1.format(a.reduce((s,o)=>s+(o[k]||0),0)/a.length):'—';
@@ -1862,7 +1864,7 @@ function catList(){const gs=PGL().filter(g=>(!PS2.cat||catKey(g)===PS2.cat)&&pfO
   return{list,lab:parts.join(' · ')||'Todo el portafolio'}}
 /* opciones de foto: primero la del fabricante; la elegida con el check va adelante */
 function imgOpts(list,k){const o=[];for(const g of [...list].sort((x,y)=>isFabImg(y)-isFabImg(x)))if(g.img&&!o.some(x=>x.u===g.img))o.push({u:g.img,fab:isFabImg(g),src:isFabImg(g)?'fabricante':(hostOf(g.img)||'tienda')});
-  const d=CFG.img&&CFG.img[k];const i=d?o.findIndex(x=>x.u===d):-1;return{imgs:o,i:i<0?0:i}}
+  imgMore14(list,o);const d=CFG.img&&CFG.img[k];const i=d?o.findIndex(x=>x.u===d):-1;return{imgs:o,i:i<0?0:i}}
 const CATORD=['Porcelanato','Cerámica','LVT (SPC)'],STY=['Mármol','Piedra','Cemento','Madera','Otros','Good','Better','Best','Sin segmento'];
 const ordIdx=(arr,v)=>{const i=arr.indexOf(v);return i<0?99:i};
 function renderCat(){const gsAll=PGL().filter(g=>(!PS2.cat||catKey(g)===PS2.cat)&&pfOK(g)&&phOK(g));
@@ -1941,7 +1943,7 @@ function catZoom(fi,ci){const F=PCV.fams[fi],T=ci<0?F.cov:F.cols[ci];catTip();
     if(sin.length){rows.push(`<tr class="zsin"><th colspan="3">Sin publicaciones relevadas <span class="mute">· ${nf.format(sin.length)} SKU</span></th></tr>`);for(const g of sin)rows.push(`<tr class="zsr"><td colspan="3">${lab(g)}</td></tr>`)}
     z.innerHTML=`<button class="zx" type="button" data-zx aria-label="Cerrar">×</button><div class="zb"><div class="zi">${o?`<img referrerpolicy="no-referrer" alt="" src="${esc(o.u)}">`:'<div class="ph">sin foto</div>'}
       <div class="zn">${T.imgs.length>1?'<button type="button" data-zn="-1">◂</button>':''}<span>${o?`${T.imgs.length>1?(T.i+1)+'/'+T.imgs.length+' · ':''}Foto de ${o.fab?'la web del fabricante':`tienda: <a href="${esc(o.u)}" target="_blank" rel="noopener">${esc(o.src)} ↗</a>`}`:''}</span>${T.imgs.length>1?'<button type="button" data-zn="1">▸</button>':''}
-      ${T.imgs.length>1?`<label style="margin-left:6px"><input type="checkbox" data-zd ${def&&o&&def===o.u?'checked':''}> por defecto</label>`:''}</div>${fichaHTML(T.lk)}</div>
+      ${T.imgs.length>1?`<label style="margin-left:6px"><input type="checkbox" data-zd ${def&&o&&def===o.u?'checked':''}> por defecto</label>`:''}</div>${fichaHTML2(T.lk)}</div>
       <div class="zd"><h3>${esc(F.fam)}${ci>=0&&T.col!==F.fam?' · '+esc(T.col):''}</h3><div class="mute">${esc(F.b)} · ${esc(F.cat)} · ${esc(F.st)} · ${nf.format(T.lk.length)} SKU${ci<0?' · '+F.cols.length+' colores':''}</div>
       <table><tbody>${rows.join('')}</tbody></table></div></div>`;
     const im=z.querySelector('.zi img');if(im)im.onerror=()=>{im.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'la foto no se ve acá (sí en el HTML descargado)'}))}};
@@ -3222,6 +3224,91 @@ function fichaHTML(lk){const ok=v=>v!=null&&v!==''&&v!=='No publica'&&v!=='Sin d
     ['Diseño',u(g=>DISL[g.dis||''])],['Rectificado',''],['Variación de tono',''],['Tránsito (PEI)',''],['Uso (piso / pared)',''],['Absorción de agua','']);
   F.push(['Fuente',u(g=>g.fab_src)]);
   return `<table class="zft"><caption>Ficha del producto</caption><tbody>${F.map(([k,v])=>`<tr><th>${k}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table>`}
+
+/* ---------- v1.4 · Good / Better / Best de LVT rígido según las láminas de la categoría ---------- */
+const RIG14=['SPC','SPC-ABA','Light SPC','WPC','Libre de PVC'];
+const isRig14=o=>o.tipo_lvt?RIG14.includes(o.tipo_lvt):o.tipo_spc==='SPC';
+const SEG14={better:1.67,best:2.34};
+const G14={
+  capa:o=>o.capa==null?null:o.capa>=0.55-1e-9?3:o.capa>=0.5-1e-9?2:1,
+  nuc:o=>o.nucleo==null?null:o.nucleo>5+1e-9?3:o.nucleo>=4-1e-9?2:1,
+  man:o=>{const t=o.manto_tipo||o.manto||'',mm=o.manto_mm==null?null:+o.manto_mm;
+    if(/corcho/i.test(t))return 3;if(/ixpe/i.test(t))return mm==null?2:mm>=1.5-1e-9?3:mm>=1-1e-9?2:1;
+    if(/eva|xpe|sí|^no$/i.test(t))return 1;return null},
+  bri:o=>{if(o.gu!=null&&o.gu!=='')return +o.gu<2?3:+o.gu<=4?2:1;const b=o.brillo||'';return /ultra/i.test(b)?3:/súper|super/i.test(b)?2:b?1:null},
+  imp:o=>{const i=o.impresion||'';return /digital/i.test(i)?3:/AB/i.test(i)?2:i?1:null},
+  fmt:o=>{const d=dims(o.fr);if(!d)return null;const w=d[0]*10,l=d[1]*10;
+    if((w>=225&&l>=1500)||(w>=300&&l>=600&&l<1000))return 3;if((w>=175&&l>=1500)||(w>=198&&l>=1200))return 2;return 1}};
+const L14=[['capa','Capa de desgaste'],['nuc','Núcleo rígido'],['man','Manto acústico'],['bri','Protección UV y brillo'],['imp','Impresión'],['fmt','Formato de la tabla']];
+function seg14Score(o){const p={};let s=0,n=0;for(const [k] of L14){const v=G14[k](o);p[k]=v;if(v!=null){s+=v;n++}}
+  const ok=p.capa!=null&&p.nuc!=null,t=ok?Math.round(s/n*100)/100:null;
+  return{p,t,n,seg:t==null?'':t>=SEG14.best-1e-9?'Best':t>=SEG14.better-1e-9?'Better':'Good'}}
+function seg14Apply(){for(const o of OB){if(o.cat!=='SPC/LVT')continue;if(!isRig14(o)){o.seg='';o.pts=null;continue}
+  const sc=seg14Score(o);o.pc=sc.p.capa;o.pn=sc.p.nuc;o.pm=sc.p.man;o.pf=sc.p.fmt;o.pb=sc.p.bri;o.pi=sc.p.imp;o.pts=sc.t;o.seg=sc.seg}}
+const SEGTAB14=[
+  ['Protección UV y brillo','Mate 5-7 GU','Súper mate 2-4 GU','Ultra mate / Excimer, menos de 2 GU','Satinado (más de 7 GU) cuenta como Good. Casi ninguna tienda lo publica.'],
+  ['Capa de desgaste','0,15-0,3 mm (6-12 mil)','0,5 mm (20 mil)','0,55 mm o más (22 mil o más)','Menos de 0,15 mm cuenta como Good.'],
+  ['Impresión','Film impreso (menos de 5 caras)','Film AB / ABC (6-15 caras)','Impresión digital (20-80 caras)','Casi ninguna tienda lo publica.'],
+  ['Núcleo rígido','3,2-3,9 mm','4,0-5,0 mm','Más de 5,0 mm','Núcleo = espesor total − manto.'],
+  ['Manto acústico','XPE / EVA / IXPE 0,5 mm (o sin manto)','IXPE 1 mm (o IXPE sin espesor informado)','IXPE 1,5 mm o corcho',''],
+  ['Formato de la tabla','150×915 · 178×1220','178×1520 · 200×1220 · 228×1220','228×1520 · 228×1820 · baldosa 305×610','']];
+function seg14Render(){const el=$('gsegc');if(!el)return;const G=['Good','Better','Best'];
+  const all=OB.filter(o=>o.cat==='SPC/LVT'&&isRig14(o)),rs=all.filter(o=>o.usar&&o.pm2&&o.seg),by=k=>rs.filter(o=>o.seg===k);
+  const md=a=>{a=a.filter(v=>v!=null).sort((x,y)=>x-y);if(!a.length)return null;const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
+  const pc=(a,f)=>a.length?Math.round(a.filter(f).length/a.length*100)+'%':'—';
+  const cov=k=>nf.format(all.filter(o=>G14[k](o)!=null).length);
+  const tab=`<table class="mt"><thead><tr><th>Atributo</th>${G.map((k,i)=>`<th><span class="sgbar" style="width:10px;background:${SEGP[k].f}"></span>${k} · ${i+1} punto${i?'s':''}</th>`).join('')}<th class="n">Con dato</th></tr></thead><tbody>
+    ${SEGTAB14.map((r,i)=>`<tr><td><b>${r[0]}</b>${r[4]?`<div class="mute" style="font-size:12px">${esc(r[4])}</div>`:''}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="n">${cov(['bri','capa','imp','nuc','man','fmt'][i])}</td></tr>`).join('')}</tbody></table>`;
+  const prow=(l,f)=>`<tr><td>${l}</td>${G.map(k=>`<td class="n">${f(by(k))}</td>`).join('')}</tr>`;
+  const prof=`<table class="mt"><thead><tr><th>Característica (mediana o % de las publicaciones)</th>${G.map(k=>`<th class="n"><span class="sgbar" style="width:10px;background:${SEGP[k].f}"></span>${k}</th>`).join('')}</tr></thead><tbody>
+    ${prow('Publicaciones con precio',a=>nf.format(a.length))}${prow('PVP mediano $/m²',a=>a.length?money(md(a.map(o=>o.pm2))):'—')}
+    ${prow('Capa de desgaste mediana (mm)',a=>num2(md(a.map(o=>o.capa))))}${prow('Núcleo mediano (mm)',a=>num2(md(a.map(o=>o.nucleo))))}
+    ${prow('Manto IXPE o corcho',a=>pc(a,o=>/ixpe|corcho/i.test(o.manto_tipo||o.manto||'')))}${prow('Con dato de brillo',a=>pc(a,o=>G14.bri(o)!=null))}${prow('Con dato de impresión',a=>pc(a,o=>G14.imp(o)!=null))}
+    <tr class="grp"><td>Puntaje promedio (1 a 3)</td>${G.map(k=>{const a=by(k);return `<td class="n"><b>${a.length?num2(a.reduce((s,o)=>s+o.pts,0)/a.length):'—'}</b></td>`}).join('')}</tr></tbody></table>`;
+  const nsd=all.filter(o=>!o.seg).length;
+  el.innerHTML=`<h3>Cómo se arma el segmento</h3>
+    <p style="max-width:900px">Cada atributo publicado suma 1 (Good), 2 (Better) o 3 (Best) puntos según la tabla. El puntaje del piso es el <b>promedio de los atributos que tienen dato</b>: menos de ${num2(SEG14.better)} es <b>Good</b>, desde ${num2(SEG14.better)} es <b>Better</b> y desde ${num2(SEG14.best)} es <b>Best</b>. Para segmentar hace falta, como mínimo, la capa de desgaste y el núcleo. Se segmentan sólo los LVT rígidos (SPC, SPC-ABA, Light SPC, WPC, libre de PVC); los flexibles (autoadheribles y para pegar) quedan fuera.</p>
+    <p class="crst">Con estos criterios: ${G.map(k=>`<b>${k}</b> ${nf.format(all.filter(o=>o.seg===k).length)}`).join(' · ')} · <b>sin datos suficientes</b> ${nf.format(nsd)} publicaciones.</p>
+    ${tab}<p class="hint">Bisel, sistema click y clase de uso se muestran en la ficha pero no suman puntos.</p>
+    <h3 style="margin-top:22px">Perfil de cada segmento en el relevamiento</h3><p class="hint">LVT rígidos con precio (${nf.format(rs.length)} publicaciones; no incluye sin stock ni «a revisar»).</p>${prof}
+    <h3 style="margin-top:22px">Probá un producto</h3><div class="sgcalc">
+      <label>Capa de desgaste (mm)<input type="number" step="0.05" min="0" id="sgc-c" value="0.5"></label>
+      <label>Núcleo (mm)<input type="number" step="0.5" min="0" id="sgc-n" value="5"></label>
+      <label>Manto<select id="sgc-m"><option>IXPE</option><option>EVA</option><option>XPE</option><option>Corcho</option><option>No</option><option value="">Sin dato</option></select></label>
+      <label>Espesor del manto (mm)<input type="number" step="0.5" min="0" id="sgc-mm" value="1"></label>
+      <label>Brillo<select id="sgc-b"><option value="">Sin dato</option><option>Satinado</option><option>Mate</option><option>Súper mate</option><option>Ultra mate</option></select></label>
+      <label>Impresión<select id="sgc-i"><option value="">Sin dato</option><option>Film impreso</option><option>Film AB/ABC</option><option>Digital</option></select></label>
+      <label>Ancho (cm)<input type="number" step="0.5" min="0" id="sgc-a" value="18"></label>
+      <label>Largo (cm)<input type="number" step="1" min="0" id="sgc-l" value="122"></label></div><div class="sgres" id="sgc-r" role="status"></div>`;
+  const calc=()=>{const v=id=>{const x=parseFloat($(id).value);return isFinite(x)?x:null};
+    const o={capa:v('sgc-c'),nucleo:v('sgc-n'),manto_tipo:$('sgc-m').value,manto_mm:v('sgc-mm'),brillo:$('sgc-b').value,impresion:$('sgc-i').value,fr:`${v('sgc-a')||0}x${v('sgc-l')||0}`};
+    const sc=seg14Score(o);
+    $('sgc-r').innerHTML=L14.map(([k,l])=>`${l} ${sc.p[k]==null?'<span class="mute">sin dato</span>':sc.p[k]}`).join(' · ')+(sc.t==null?' → <b>falta capa o núcleo</b>':` → promedio <b>${num2(sc.t)}</b> → <b class="sg" style="background:${SEGP[sc.seg].f}">${sc.seg}</b>`)};
+  el.querySelector('.sgcalc').oninput=calc;el.querySelector('.sgcalc').onchange=calc;calc();el.onchange=null;el.onclick=null}
+
+/* ---------- v1.4 · ficha completa del producto ---------- */
+function fichaHTML2(lk){const ok=v=>v!=null&&v!==''&&v!=='No publica'&&v!=='Sin dato'&&v!=='—'&&v!=='N/D';
+  const u=f=>[...new Set(lk.map(f).filter(ok))].join(' · ');
+  const byFr=f=>{const m=lk.filter(g=>ok(f(g)));return new Set(m.map(f)).size<=1?u(f):[...new Set(m.map(g=>g.fr+': '+f(g)))].sort((a,b)=>byDims(a.split(':')[0],b.split(':')[0])).join(' · ')};
+  const spc=lk.some(g=>g.cat==='SPC/LVT'),nm=v=>v==null||v===''?'':String(v).replace('.',',');
+  const F=[['Fabricante',u(g=>g.fab)],['Marca',u(brandOf)],['Línea',u(g=>g.linea)]];
+  if(spc){const os=lk.flatMap(g=>obByGid().get(g.i)||[]),uo=f=>[...new Set(os.map(f).filter(ok))].join(' · ');
+    const mil=v=>v==null||v===''?'':nm(v)+' mm ('+Math.round(v/0.0254)+' mil)';
+    F.push(['Formatos',u(g=>g.fr)],['Tipo LVT',uo(o=>o.tipo_lvt||o.tipo_spc)],['Espesor total',uo(o=>o.esp)],
+      ['Capa de protección UV y brillo',uo(o=>[o.brillo,o.gu!=null&&o.gu!==''?nm(o.gu)+' GU':''].filter(Boolean).join(' · '))],
+      ['Capa de desgaste',uo(o=>mil(o.capa))],['Impresión',uo(o=>[o.impresion,o.textura].filter(Boolean).join(' · '))],
+      ['Núcleo rígido',uo(o=>nm(o.nucleo)&&nm(o.nucleo)+' mm')],['Manto acústico',uo(o=>[o.manto_tipo||o.manto,o.manto_mm!=null&&o.manto_mm!==''?nm(o.manto_mm)+' mm':''].filter(ok).join(' '))],
+      ['Bisel',uo(o=>o.bisel)],['Sistema click',uo(o=>o.click)],['Clase de uso',uo(o=>o.clase)],['Segmento',uo(o=>o.seg?o.seg+(o.pts!=null?' ('+nm(o.pts)+')':''):'')]);}
+  else F.push(['Tipología',u(g=>g.tipn)],['Terminación',u(g=>g.term)],['Acabado',u(g=>g.psp==='P'?'Pulido':'Sin pulir')],['Formatos',u(g=>g.fr)],['Espesor',byFr(g=>g.esp_fab)],['m²/caja',byFr(g=>nm(g.m2_fab)&&nm(g.m2_fab)+' m²')],
+    ['Diseño',u(g=>DISL[g.dis||''])],['Rectificado',u(g=>g.rect)],['Variación de tono',u(g=>g.tono)],['PEI (tránsito)',u(g=>[g.pei?'PEI '+g.pei:'',g.transito].filter(Boolean).join(' · '))],
+    ['Caras (gráficas)',u(g=>g.caras?String(g.caras):'')],['Uso',u(g=>g.uso)],['Absorción de agua',u(g=>g.absor)]);
+  F.push(['Fuente',spc?'Publicaciones de las tiendas':[u(g=>g.fab_src),u(g=>g.ficha_src)].filter(Boolean).join(' · ')]);
+  return `<table class="zft"><caption>Ficha del producto</caption><tbody>${F.map(([k,v])=>`<tr><th>${k}</th><td>${v?esc(v):'<span class="mute">sin dato</span>'}</td></tr>`).join('')}</tbody></table>`}
+/* fotos extra: las del fabricante y las de las tiendas (columna Imágenes) */
+function imgMore14(list,o){const add=(u,src)=>{u=String(u||'').trim();if(/^https:\/\//.test(u)&&!o.some(x=>x.u===u))o.push({u,fab:src==='fabricante',src})};
+  for(const g of list){String(g.imgs||'').split('|').forEach(u=>add(u,/^https:\/\/[^/]*(alberdi|cerronegro|sanlorenzo|sanpietro|vite|lourdes|canuelas|tendenza|scop|cortines|portobello|angelgres|portinari|delta|elizabeth|contractile|ilva|saltena)/i.test(u)?'fabricante':(hostOf(u)||'tienda')));
+    if(g._obs)for(const x of g._obs){if(o.length>=40)break;String(x.imgs||'').split('|').slice(0,2).forEach(u=>add(u,hostOf(u)||x.tienda||'tienda'))}}
+  return o}
 }
 </script>
 </body>

@@ -2,7 +2,7 @@
    - Red primero para la app (index, js, css, manifest); caché si no hay conexión.
    - Caché primero para íconos, fuentes y librerías (vendor/).
    - Nunca cachea /datos/ (los datos cifrados se bajan siempre de la red y la app los guarda en IndexedDB). */
-const VERSION = 'v1.3';
+const VERSION = 'v1.4';
 const CACHE = 'pricemap-' + VERSION;
 const SHELL = ['./', 'index.html', 'pm.js', 'pm.css', 'manifest.webmanifest', 'fonts/fonts.css',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/favicon-32.png', 'vendor/xlsx.full.min.js'];
